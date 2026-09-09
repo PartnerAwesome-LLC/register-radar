@@ -1,0 +1,1004 @@
+<style>
+.pa-register-radar-embed *, .pa-register-radar-embed *::before, .pa-register-radar-embed *::after{ box-sizing: border-box; margin: 0; padding: 0; }.pa-register-radar-embed{
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+  --text-xs: clamp(0.6875rem, 0.65rem + 0.2vw, 0.8125rem);
+  --text-sm: clamp(0.8125rem, 0.78rem + 0.15vw, 0.875rem);
+  --text-base: clamp(0.875rem, 0.85rem + 0.12vw, 0.9375rem);
+  --text-lg: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  --text-xl: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+  --space-1: 0.25rem; --space-2: 0.5rem; --space-3: 0.75rem;
+  --space-4: 1rem; --space-5: 1.25rem; --space-6: 1.5rem;
+  --space-8: 2rem; --space-10: 2.5rem; --space-12: 3rem;
+  --radius-sm: 0.375rem; --radius-md: 0.5rem; --radius-lg: 0.75rem;
+  --transition: 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}.pa-register-radar-embed [data-theme="dark"], .pa-register-radar-embed[data-theme="dark"]{
+  --bg: #0c0d10;
+  --surface: #14151a;
+  --surface-2: #1a1b22;
+  --surface-3: #22232c;
+  --border: #2a2b36;
+  --border-subtle: #1e1f28;
+  --text: #e2e4ea;
+  --text-muted: #888a96;
+  --text-faint: #555760;
+  --accent-openai: #10a37f;
+  --accent-openai-bg: rgba(16, 163, 127, 0.08);
+  --accent-anthropic: #d4a574;
+  --accent-anthropic-bg: rgba(212, 165, 116, 0.08);
+  --accent-google: #4285f4;
+  --accent-google-bg: rgba(66, 133, 244, 0.08);
+  --badge-new: #22c55e;
+  --badge-change: #f59e0b;
+  --badge-deprecation: #ef4444;
+  --badge-new-bg: rgba(34, 197, 94, 0.1);
+  --badge-change-bg: rgba(245, 158, 11, 0.1);
+  --badge-deprecation-bg: rgba(239, 68, 68, 0.1);
+  --shadow: 0 2px 8px rgba(0,0,0,0.3);
+}.pa-register-radar-embed [data-theme="light"], .pa-register-radar-embed[data-theme="light"]{
+  --bg: #f5f6f8;
+  --surface: #ffffff;
+  --surface-2: #f0f1f4;
+  --surface-3: #e8e9ee;
+  --border: #d4d6de;
+  --border-subtle: #e8e9ee;
+  --text: #1a1c24;
+  --text-muted: #6b6e7a;
+  --text-faint: #9a9ca8;
+  --accent-openai: #0d8c6d;
+  --accent-openai-bg: rgba(13, 140, 109, 0.06);
+  --accent-anthropic: #b88a54;
+  --accent-anthropic-bg: rgba(184, 138, 84, 0.06);
+  --accent-google: #3570d4;
+  --accent-google-bg: rgba(53, 112, 212, 0.06);
+  --badge-new: #16a34a;
+  --badge-change: #d97706;
+  --badge-deprecation: #dc2626;
+  --badge-new-bg: rgba(22, 163, 74, 0.08);
+  --badge-change-bg: rgba(217, 119, 6, 0.08);
+  --badge-deprecation-bg: rgba(220, 38, 38, 0.08);
+  --shadow: 0 2px 8px rgba(0,0,0,0.06);
+}.pa-register-radar-embed{
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+}.pa-register-radar-embed{
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.55;
+  min-height: 100dvh;
+}.pa-register-radar-embed /* ---- Layout ---- */
+.dashboard, .pa-register-radar-embed/* ---- Layout ---- */
+.dashboard{
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: var(--space-6) var(--space-4);
+}.pa-register-radar-embed .header, .pa-register-radar-embed.header{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-4);
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}.pa-register-radar-embed .header h1, .pa-register-radar-embed.header h1{
+  font-size: var(--text-xl);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}.pa-register-radar-embed .brand, .pa-register-radar-embed.brand{
+  font-size: var(--text-sm);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--text-muted);
+}.pa-register-radar-embed .header-meta, .pa-register-radar-embed.header-meta{
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}.pa-register-radar-embed .dashboard-intro, .pa-register-radar-embed.dashboard-intro{ margin-bottom: var(--space-8); }.pa-register-radar-embed .dashboard-intro h1, .pa-register-radar-embed.dashboard-intro h1{ margin-bottom: var(--space-2); }.pa-register-radar-embed .dashboard-intro .subtitle, .pa-register-radar-embed.dashboard-intro .subtitle{ font-size: var(--text-sm); color: var(--text-muted); max-width: 820px; margin-bottom: var(--space-2); }.pa-register-radar-embed .last-updated, .pa-register-radar-embed.last-updated{
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+}.pa-register-radar-embed .theme-toggle, .pa-register-radar-embed.theme-toggle{
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text-muted);
+  padding: var(--space-1) var(--space-2);
+  cursor: pointer;
+  font-size: var(--text-sm);
+  transition: all var(--transition);
+}.pa-register-radar-embed .theme-toggle:hover, .pa-register-radar-embed.theme-toggle:hover{ color: var(--text); border-color: var(--text-muted); }.pa-register-radar-embed /* ---- Model Overview Grid ---- */
+.model-grid, .pa-register-radar-embed/* ---- Model Overview Grid ---- */
+.model-grid{
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-4);
+  margin-bottom: var(--space-8);
+}@media (max-width: 860px){
+  .model-grid { grid-template-columns: 1fr; }
+}.pa-register-radar-embed .model-card, .pa-register-radar-embed.model-card{
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+  position: relative;
+  overflow: hidden;
+  transition: border-color var(--transition);
+}.pa-register-radar-embed .model-card:hover, .pa-register-radar-embed.model-card:hover{ border-color: var(--text-faint); }.pa-register-radar-embed .model-card::before, .pa-register-radar-embed.model-card::before{
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+}.pa-register-radar-embed .model-card.openai::before, .pa-register-radar-embed.model-card.openai::before{ background: var(--accent-openai); }.pa-register-radar-embed .model-card.anthropic::before, .pa-register-radar-embed.model-card.anthropic::before{ background: var(--accent-anthropic); }.pa-register-radar-embed .model-card.google::before, .pa-register-radar-embed.model-card.google::before{ background: var(--accent-google); }.pa-register-radar-embed .model-card .provider, .pa-register-radar-embed.model-card .provider{
+  font-size: var(--text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: var(--space-1);
+}.pa-register-radar-embed .model-card.openai .provider, .pa-register-radar-embed.model-card.openai .provider{ color: var(--accent-openai); }.pa-register-radar-embed .model-card.anthropic .provider, .pa-register-radar-embed.model-card.anthropic .provider{ color: var(--accent-anthropic); }.pa-register-radar-embed .model-card.google .provider, .pa-register-radar-embed.model-card.google .provider{ color: var(--accent-google); }.pa-register-radar-embed .model-card .model-name, .pa-register-radar-embed.model-card .model-name{
+  font-size: var(--text-lg);
+  font-weight: 700;
+  margin-bottom: var(--space-3);
+  letter-spacing: -0.01em;
+}.pa-register-radar-embed .model-card .release-date, .pa-register-radar-embed.model-card .release-date{
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  margin-bottom: var(--space-4);
+}.pa-register-radar-embed .spec-row, .pa-register-radar-embed.spec-row{
+  display: flex;
+  justify-content: space-between;
+  padding: var(--space-2) 0;
+  border-top: 1px solid var(--border-subtle);
+  font-size: var(--text-sm);
+  gap: var(--space-3);
+}.pa-register-radar-embed .spec-row:last-child, .pa-register-radar-embed.spec-row:last-child{ border-bottom: 1px solid var(--border-subtle); }.pa-register-radar-embed .spec-label, .pa-register-radar-embed.spec-label{ color: var(--text-muted); white-space:nowrap; }.pa-register-radar-embed .spec-value, .pa-register-radar-embed.spec-value{ font-weight: 600; font-family: var(--font-mono); font-size: var(--text-xs); text-align:right; }.pa-register-radar-embed /* ---- Comparison Table ---- */
+.section-title, .pa-register-radar-embed/* ---- Comparison Table ---- */
+.section-title{
+  font-size: var(--text-lg);
+  font-weight: 700;
+  margin-bottom: var(--space-4);
+  letter-spacing: -0.01em;
+}.pa-register-radar-embed .comparison-wrapper, .pa-register-radar-embed.comparison-wrapper{
+  overflow-x: auto;
+  margin-bottom: var(--space-8);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}.pa-register-radar-embed .comparison-table, .pa-register-radar-embed.comparison-table{
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+  min-width: 1100px;
+}.pa-register-radar-embed .comparison-table th, .pa-register-radar-embed.comparison-table th{
+  text-align: left;
+  padding: var(--space-3) var(--space-4);
+  font-weight: 600;
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+}.pa-register-radar-embed .comparison-table td, .pa-register-radar-embed.comparison-table td{
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--border-subtle);
+  vertical-align: top;
+}.pa-register-radar-embed .comparison-table tr:last-child td, .pa-register-radar-embed.comparison-table tr:last-child td{ border-bottom: none; }.pa-register-radar-embed .comparison-table td:first-child, .pa-register-radar-embed.comparison-table td:first-child{
+  font-weight: 500;
+  color: var(--text-muted);
+  white-space: nowrap;
+  position: sticky;
+  left: 0;
+  background: var(--surface);
+}.pa-register-radar-embed .comparison-table .mono, .pa-register-radar-embed.comparison-table .mono{
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+}.pa-register-radar-embed .comparison-table .highlight, .pa-register-radar-embed.comparison-table .highlight{
+  font-weight: 600;
+  color: var(--text);
+}.pa-register-radar-embed /* ---- Changelog ---- */
+.changelog, .pa-register-radar-embed/* ---- Changelog ---- */
+.changelog{
+  margin-bottom: var(--space-8);
+}.pa-register-radar-embed .changelog-entry, .pa-register-radar-embed.changelog-entry{
+  display: flex;
+  gap: var(--space-4);
+  padding: var(--space-4) 0;
+  border-bottom: 1px solid var(--border-subtle);
+  align-items: flex-start;
+}.pa-register-radar-embed .changelog-entry:last-child, .pa-register-radar-embed.changelog-entry:last-child{ border-bottom: none; }.pa-register-radar-embed .changelog-date, .pa-register-radar-embed.changelog-date{
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--text-faint);
+  white-space: nowrap;
+  min-width: 90px;
+  padding-top: 2px;
+}.pa-register-radar-embed .changelog-content, .pa-register-radar-embed.changelog-content{
+  flex: 1;
+}.pa-register-radar-embed .changelog-content .title, .pa-register-radar-embed.changelog-content .title{
+  font-weight: 600;
+  font-size: var(--text-sm);
+  margin-bottom: var(--space-1);
+}.pa-register-radar-embed .changelog-content .detail, .pa-register-radar-embed.changelog-content .detail{
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+  line-height: 1.6;
+}.pa-register-radar-embed .changelog-content .detail a, .pa-register-radar-embed.changelog-content .detail a{ color: var(--text-muted); }.pa-register-radar-embed /* ---- Footer ---- */
+footer, .pa-register-radar-embed/* ---- Footer ---- */
+footer{
+  text-align: center;
+  padding: var(--space-8) 0 var(--space-4);
+  border-top: 1px solid var(--border-subtle);
+}.pa-register-radar-embed footer a, .pa-register-radar-embedfooter a{
+  color: var(--text-faint);
+  text-decoration: none;
+  font-size: var(--text-xs);
+  transition: color var(--transition);
+}.pa-register-radar-embed footer a:hover, .pa-register-radar-embedfooter a:hover{ color: var(--text-muted); }.pa-register-radar-embed /* ---- Tab nav ---- */
+.tab-nav, .pa-register-radar-embed/* ---- Tab nav ---- */
+.tab-nav{
+  display: flex;
+  gap: var(--space-1);
+  margin-bottom: var(--space-6);
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0;
+  overflow-x: auto;
+}.pa-register-radar-embed .tab-btn, .pa-register-radar-embed.tab-btn{
+  padding: var(--space-2) var(--space-4);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--text-muted);
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+  transition: all var(--transition);
+  white-space: nowrap;
+}.pa-register-radar-embed .tab-btn:hover, .pa-register-radar-embed.tab-btn:hover{ color: var(--text); }.pa-register-radar-embed .tab-btn.active, .pa-register-radar-embed.tab-btn.active{
+  color: var(--text);
+  border-bottom-color: var(--text);
+}.pa-register-radar-embed .tab-panel, .pa-register-radar-embed.tab-panel{ display: none; }.pa-register-radar-embed .tab-panel.active, .pa-register-radar-embed.tab-panel.active{ display: block; }.pa-register-radar-embed .pill-row, .pa-register-radar-embed.pill-row{ display:flex; flex-wrap:wrap; gap:6px; margin-bottom:var(--space-3); }.pa-register-radar-embed .pill, .pa-register-radar-embed.pill{
+  display:inline-block;
+  font-size:0.6875rem;
+  font-weight:600;
+  padding:2px 9px;
+  border-radius:999px;
+  background:var(--surface-3);
+  color:var(--text-muted);
+  border:1px solid var(--border);
+  white-space:nowrap;
+}.pa-register-radar-embed .model-card.cat-a::before, .pa-register-radar-embed.model-card.cat-a::before{ background: var(--accent-openai); }.pa-register-radar-embed .model-card.cat-b::before, .pa-register-radar-embed.model-card.cat-b::before{ background: var(--accent-anthropic); }.pa-register-radar-embed .model-card.cat-c::before, .pa-register-radar-embed.model-card.cat-c::before{ background: var(--accent-google); }.pa-register-radar-embed .model-card.cat-a .provider, .pa-register-radar-embed.model-card.cat-a .provider{ color: var(--accent-openai); }.pa-register-radar-embed .model-card.cat-b .provider, .pa-register-radar-embed.model-card.cat-b .provider{ color: var(--accent-anthropic); }.pa-register-radar-embed .model-card.cat-c .provider, .pa-register-radar-embed.model-card.cat-c .provider{ color: var(--accent-google); }.pa-register-radar-embed .undisclosed, .pa-register-radar-embed.undisclosed{ color: var(--text-faint); cursor: help; border-bottom: 1px dotted var(--text-faint); }.pa-register-radar-embed .editor-note, .pa-register-radar-embed.editor-note{ font-size: var(--text-sm); color: var(--text-muted); margin: var(--space-3) 0; }.pa-register-radar-embed .view-link, .pa-register-radar-embed.view-link{ display:inline-block; font-size: var(--text-sm); color: var(--text); text-decoration:none; font-weight:600; margin-top:var(--space-2); }.pa-register-radar-embed .view-link:hover, .pa-register-radar-embed.view-link:hover{ text-decoration: underline; }.pa-register-radar-embed .card-source, .pa-register-radar-embed.card-source{ font-size: var(--text-xs); color: var(--text-faint); margin-top: var(--space-2); }.pa-register-radar-embed .card-source a, .pa-register-radar-embed.card-source a{ color: var(--text-faint); }.pa-register-radar-embed .deep-section, .pa-register-radar-embed.deep-section{ background: var(--surface); border:1px solid var(--border); border-radius: var(--radius-lg); padding: var(--space-6); margin-bottom: var(--space-6); }.pa-register-radar-embed .deep-section h2, .pa-register-radar-embed.deep-section h2{ font-size: var(--text-xl); margin-bottom: var(--space-1); }.pa-register-radar-embed .program-subtitle, .pa-register-radar-embed.program-subtitle{ color: var(--text-muted); font-size: var(--text-sm); margin-bottom: var(--space-5); }.pa-register-radar-embed .field, .pa-register-radar-embed.field{ margin-bottom: var(--space-4); }.pa-register-radar-embed .field-label, .pa-register-radar-embed.field-label{ display:block; font-size: var(--text-xs); text-transform:uppercase; letter-spacing:0.05em; color: var(--text-muted); font-weight:600; margin-bottom: var(--space-1); }.pa-register-radar-embed .field ul, .pa-register-radar-embed.field ul{ padding-left: var(--space-5); }.pa-register-radar-embed .field p, .pa-register-radar-embed.field p{ font-size: var(--text-sm); line-height:1.6; }.pa-register-radar-embed .sources-footer, .pa-register-radar-embed.sources-footer{ font-size: var(--text-xs); color: var(--text-faint); line-height:1.8; border-top:1px solid var(--border-subtle); padding-top: var(--space-4); margin-top: var(--space-4); }.pa-register-radar-embed .sources-footer a, .pa-register-radar-embed.sources-footer a{ color: var(--text-faint); }.pa-register-radar-embed .dim, .pa-register-radar-embed.dim{ color: var(--text-muted); font-size: var(--text-sm); }.pa-register-radar-embed .insights-list, .pa-register-radar-embed.insights-list{ display:flex; flex-direction:column; gap: var(--space-6); }.pa-register-radar-embed .insight, .pa-register-radar-embed.insight{ background: var(--surface); border:1px solid var(--border); border-radius: var(--radius-lg); padding: var(--space-6); }.pa-register-radar-embed .insight h3, .pa-register-radar-embed.insight h3{ font-size: var(--text-lg); margin-bottom: var(--space-3); letter-spacing:-0.01em; }.pa-register-radar-embed .insight p, .pa-register-radar-embed.insight p{ font-size: var(--text-sm); line-height:1.7; color: var(--text-muted); margin-bottom: var(--space-3); }.pa-register-radar-embed .insight p:last-child, .pa-register-radar-embed.insight p:last-child{ margin-bottom:0; }.pa-register-radar-embed .insight .why-matters, .pa-register-radar-embed.insight .why-matters{ color: var(--text-faint); }.pa-register-radar-embed .model-grid, .pa-register-radar-embed.model-grid{ grid-template-columns: repeat(2, 1fr); }@media (max-width: 1100px){ .model-grid { grid-template-columns: 1fr; } }
+</style>
+<div class="pa-register-radar-embed" data-theme="dark">
+
+<!-- Dashboard: Register Radar. Vendors: 15. Generated: 2026-09-09T20:53:05.226379Z -->
+<div class="dashboard">
+<div class="header">
+<div class="brand">PartnerAwesome</div>
+<div class="header-meta">
+<button aria-label="Switch theme" class="theme-toggle" data-theme-toggle="">
+<svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" width="16"><circle cx="12" cy="12" r="5"></circle><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path></svg>
+</button>
+</div>
+</div>
+<div class="dashboard-intro">
+<h1>Register Radar</h1>
+<p class="subtitle">Weekly intelligence on POS systems for Quick Service Restaurants and mid-market retailers — vendor landscape, product updates and AI feature tracking across 15 leading platforms.</p>
+<span class="last-updated" id="lastUpdated">Updated: September 9, 2026</span>
+</div>
+
+<nav class="tab-nav">
+<button class="tab-btn active" data-tab="overview">Overview</button>
+<button class="tab-btn" data-tab="directory">Vendor Directory</button>
+<button class="tab-btn" data-tab="updates">Weekly Updates</button>
+<button class="tab-btn" data-tab="features">AI Feature Tracker</button>
+</nav>
+
+<div class="tab-panel active" id="tab-overview">
+<h2 class="section-title">POS Vendor Landscape — QSR &amp; Mid-Market Retail</h2>
+<p class="dim" style="margin-bottom:var(--space-5);">15 leading point-of-sale platforms tracked across Quick Service Restaurants and mid-market retail, with AI feature maturity flagged for each.</p>
+<div class="model-grid" style="grid-template-columns: repeat(4,1fr); margin-bottom: var(--space-6);">
+<div class="model-card cat-a"><div class="provider">Vendors tracked</div><div class="model-name">15</div></div>
+<div class="model-card cat-b"><div class="provider">Updates logged</div><div class="model-name">43</div></div>
+<div class="model-card cat-c"><div class="provider">AI features tracked</div><div class="model-name">19</div></div>
+<div class="model-card cat-a"><div class="provider">High-impact this week</div><div class="model-name">15</div></div>
+</div>
+<div class="model-grid">
+<div class="model-card cat-a">
+<div class="provider">Cegid Retail (Y2) POS</div>
+<div class="model-name">Cegid Retail (Y2)</div>
+<div class="release-date">Silver Lake / KKR (private equity) &middot; Lyon, France</div>
+<div class="pill-row"><span class="pill">Mid-Market Retail</span><span class="pill">Advanced AI</span></div>
+<div class="spec-row"><span class="spec-label">Target customers</span><span class="spec-value">Mid-market to enterprise international specialty/fashion/lux…</span></div>
+<div class="spec-row"><span class="spec-label">Pricing model</span><span class="spec-value">Quote-based subscription licensing; listed entry pricing on …</span></div>
+<p class="editor-note">Cegid Pulse is Cegid&#x27;s agentic AI, a set of intelligent agents letting users interact in natural language with Cegid&#x27;s management solutions across retail. Cegid Retail Intelligence uses AI to surface key indicators in re…</p>
+<a class="view-link" href="https://www.cegid.com/global/" target="_blank" rel="noopener">Visit Cegid Retail (Y2) &rarr;</a>
+</div>
+<div class="model-card cat-b">
+<div class="provider">Clover (Fiserv) POS</div>
+<div class="model-name">Clover (Fiserv)</div>
+<div class="release-date">Fiserv, Inc. &middot; Sunnyvale, California, USA</div>
+<div class="pill-row"><span class="pill">QSR + Retail</span><span class="pill">Basic AI</span></div>
+<div class="spec-row"><span class="spec-label">Target customers</span><span class="spec-value">Small and medium-sized businesses primarily, extending upmar…</span></div>
+<div class="spec-row"><span class="spec-label">Pricing model</span><span class="spec-value">Starter $89.95/month, Standard $109.90/month, higher Advance…</span></div>
+<p class="editor-note">Clover Reserve powered by Tabit integrates a next-generation AI platform into the Clover ecosystem for unified intelligence, real-time operational adaptation and real-time reporting — currently focused on the fine-dining…</p>
+<a class="view-link" href="https://www.clover.com" target="_blank" rel="noopener">Visit Clover (Fiserv) &rarr;</a>
+</div>
+<div class="model-card cat-a">
+<div class="provider">Epicor Eagle POS</div>
+<div class="model-name">Epicor Eagle</div>
+<div class="release-date">CVC and Clayton, Dubilier &amp; Rice (CD&amp;R) &middot; Austin, Texas, USA</div>
+<div class="pill-row"><span class="pill">Mid-Market Retail</span><span class="pill">Advanced AI</span></div>
+<div class="spec-row"><span class="spec-label">Target customers</span><span class="spec-value">Independent and mid-market multi-store retailers and co-op m…</span></div>
+<div class="spec-row"><span class="spec-label">Pricing model</span><span class="spec-value">Custom, quote-based licensing; third-party trackers estimate…</span></div>
+<p class="editor-note">Epicor Prism is a network of vertical AI agents executing work directly inside Epicor ERP systems, with a Prism Agent Foundry for building custom agents. Named agents include a Freight Spend Agent that reconciles carrier…</p>
+<a class="view-link" href="https://www.epicor.com/en-us/products/retail-management-systems-rms/eagle/" target="_blank" rel="noopener">Visit Epicor Eagle &rarr;</a>
+</div>
+<div class="model-card cat-c">
+<div class="provider">Heartland Retail POS</div>
+<div class="model-name">Heartland Retail</div>
+<div class="release-date">Global Payments Inc. &middot; Atlanta, Georgia, USA</div>
+<div class="pill-row"><span class="pill">Mid-Market Retail</span><span class="pill">No AI features yet</span></div>
+<div class="spec-row"><span class="spec-label">Target customers</span><span class="spec-value">Small through mid-market multi-location specialty retailers</span></div>
+<div class="spec-row"><span class="spec-label">Pricing model</span><span class="spec-value">Per-selling-station monthly subscription from ~$89/month (Re…</span></div>
+<p class="editor-note">No branded AI reporting, forecasting or anomaly-detection product was confirmed. On the reconciliation side, Heartland Retail integrates with QuickBooks Online for automated journal-entry posting of POS financial events,…</p>
+<a class="view-link" href="https://www.heartland.us" target="_blank" rel="noopener">Visit Heartland Retail &rarr;</a>
+</div>
+<div class="model-card cat-a">
+<div class="provider">Lightspeed Commerce POS</div>
+<div class="model-name">Lightspeed Commerce</div>
+<div class="release-date">Independent (NYSE/TSX: LSPD) &middot; Montreal, Quebec, Canada</div>
+<div class="pill-row"><span class="pill">QSR + Retail</span><span class="pill">Advanced AI</span></div>
+<div class="spec-row"><span class="spec-label">Target customers</span><span class="spec-value">Independent through mid-market and high-volume operators</span></div>
+<div class="spec-row"><span class="spec-label">Pricing model</span><span class="spec-value">Lightspeed Retail (X-Series): Basic $89/mo, Core $149/mo, Pl…</span></div>
+<p class="editor-note">Lightspeed AI is an agentic, AI-powered intelligence layer letting merchants ask questions and get actionable insights from their data — built-in business intelligence so operators stop chasing reports. Supporting featur…</p>
+<a class="view-link" href="https://www.lightspeedhq.com" target="_blank" rel="noopener">Visit Lightspeed Commerce &rarr;</a>
+</div>
+<div class="model-card cat-a">
+<div class="provider">NCR Voyix POS</div>
+<div class="model-name">NCR Voyix</div>
+<div class="release-date">Independent (NYSE: VYX) &middot; Atlanta, Georgia, USA</div>
+<div class="pill-row"><span class="pill">QSR + Retail</span><span class="pill">Advanced AI</span></div>
+<div class="spec-row"><span class="spec-label">Target customers</span><span class="spec-value">Mid-market through global enterprise (AS Watson, 7-Eleven Ph…</span></div>
+<div class="spec-row"><span class="spec-label">Pricing model</span><span class="spec-value">Aloha Cloud from ~$99/month entry tier (~$170/month typical …</span></div>
+<p class="editor-note">Voyix Insight with conversational AI is an AI-powered analytics application providing real-time insights, recommended actions, alerts and automated forecasting for labor and shrink. Voyix Loyalty adds AI-driven predictiv…</p>
+<a class="view-link" href="https://www.ncrvoyix.com" target="_blank" rel="noopener">Visit NCR Voyix &rarr;</a>
+</div>
+<div class="model-card cat-a">
+<div class="provider">Oracle MICROS Simphony POS</div>
+<div class="model-name">Oracle MICROS Simphony</div>
+<div class="release-date">Oracle Corporation &middot; Austin, Texas, USA</div>
+<div class="pill-row"><span class="pill">QSR</span><span class="pill">Advanced AI</span></div>
+<div class="spec-row"><span class="spec-label">Target customers</span><span class="spec-value">Enterprise and large multi-unit hospitality (e.g. Chipotle, …</span></div>
+<div class="spec-row"><span class="spec-label">Pricing model</span><span class="spec-value">Per-workstation cloud subscription with enterprise quoting; …</span></div>
+<p class="editor-note">Simphony Smart Assistant is an embedded generative-AI assistant trained on Simphony documentation and de-identified behavioral data, giving staff real-time, in-context troubleshooting answers in 100+ languages. Simphony …</p>
+<a class="view-link" href="https://www.oracle.com/food-beverage/micros/" target="_blank" rel="noopener">Visit Oracle MICROS Simphony &rarr;</a>
+</div>
+<div class="model-card cat-a">
+<div class="provider">PAR Technology (PAR POS) POS</div>
+<div class="model-name">PAR Technology (PAR POS)</div>
+<div class="release-date">Independent (NYSE: PAR) &middot; New Hartford, New York, USA</div>
+<div class="pill-row"><span class="pill">QSR</span><span class="pill">Advanced AI</span></div>
+<div class="spec-row"><span class="spec-label">Target customers</span><span class="spec-value">Multi-unit franchisees and enterprise brands (e.g. Culver&#x27;s,…</span></div>
+<div class="spec-row"><span class="spec-label">Pricing model</span><span class="spec-value">Custom enterprise/POS-as-a-Service quoting; reported entry p…</span></div>
+<p class="editor-note">PAR AI intelligence suite launched with Coach AI, an assistant embedded in PAR OPS for corporate leaders and managers that eliminates manual data analysis, answers natural-language questions across POS/inventory/labor da…</p>
+<a class="view-link" href="https://partech.com" target="_blank" rel="noopener">Visit PAR Technology (PAR POS) &rarr;</a>
+</div>
+<div class="model-card cat-a">
+<div class="provider">Qu (Qu Beyond) POS</div>
+<div class="model-name">Qu (Qu Beyond)</div>
+<div class="release-date">Independent (private) &middot; Arlington, Virginia, USA</div>
+<div class="pill-row"><span class="pill">QSR</span><span class="pill">Advanced AI</span></div>
+<div class="spec-row"><span class="spec-label">Target customers</span><span class="spec-value">Enterprise and large multi-unit QSR/fast-casual chains (Jack…</span></div>
+<div class="spec-row"><span class="spec-label">Pricing model</span><span class="spec-value">Custom enterprise quoting (not published); third-party estim…</span></div>
+<p class="editor-note">The Intelligent Commerce Platform (ICP) is Qu&#x27;s edge-based AI layer delivering a real-time Kitchen Intelligence Score, production forecasting, dynamic kitchen load balancing, computer-vision order-accuracy/bottleneck det…</p>
+<a class="view-link" href="https://www.qubeyond.com" target="_blank" rel="noopener">Visit Qu (Qu Beyond) &rarr;</a>
+</div>
+<div class="model-card cat-c">
+<div class="provider">Revel Systems POS</div>
+<div class="model-name">Revel Systems</div>
+<div class="release-date">Shift4 Payments &middot; Center Valley, Pennsylvania, USA (via parent Shift4)</div>
+<div class="pill-row"><span class="pill">QSR + Retail</span><span class="pill">No AI features yet</span></div>
+<div class="spec-row"><span class="spec-label">Target customers</span><span class="spec-value">SMB to mid-market multi-location restaurants and retailers (…</span></div>
+<div class="spec-row"><span class="spec-label">Pricing model</span><span class="spec-value">Historically per-terminal subscription with contract commitm…</span></div>
+<p class="editor-note">No branded AI reporting, forecasting, anomaly-detection or reconciliation product was confirmed for Revel. The product line is being folded into Shift4&#x27;s SkyTab/Shift4 Dine platform following the $250M acquisition comple…</p>
+<a class="view-link" href="https://www.shift4.com" target="_blank" rel="noopener">Visit Revel Systems &rarr;</a>
+</div>
+<div class="model-card cat-a">
+<div class="provider">Shopify POS POS</div>
+<div class="model-name">Shopify POS</div>
+<div class="release-date">Shopify Inc. &middot; Ottawa, Ontario, Canada</div>
+<div class="pill-row"><span class="pill">Mid-Market Retail</span><span class="pill">Advanced AI</span></div>
+<div class="spec-row"><span class="spec-label">Target customers</span><span class="spec-value">Solo entrepreneurs through complex enterprise (Shopify Plus …</span></div>
+<div class="spec-row"><span class="spec-label">Pricing model</span><span class="spec-value">Basic from $39/mo (2.6%+10c in person), Grow from $105/mo, A…</span></div>
+<p class="editor-note">Shopify Sidekick is the platform&#x27;s AI assistant, now positioned as the front door to the admin, present on every screen and proactive in surfacing suggestions. Sidekick has been opened to third-party apps for retail-stor…</p>
+<a class="view-link" href="https://www.shopify.com/pos" target="_blank" rel="noopener">Visit Shopify POS &rarr;</a>
+</div>
+<div class="model-card cat-a">
+<div class="provider">SpotOn POS</div>
+<div class="model-name">SpotOn</div>
+<div class="release-date">Independent (private; backed by Dragoneer, a16z, DST Global, Franklin Templeton) &middot; San Francisco, California, USA</div>
+<div class="pill-row"><span class="pill">QSR</span><span class="pill">Advanced AI</span></div>
+<div class="spec-row"><span class="spec-label">Target customers</span><span class="spec-value">Independent and small multi-unit restaurants</span></div>
+<div class="spec-row"><span class="spec-label">Pricing model</span><span class="spec-value">All-In Plan $0/station/month with hardware included (process…</span></div>
+<p class="editor-note">SpotOn Profit AI is an always-on AI product that proactively surfaces the insights most likely to move a restaurant&#x27;s bottom line, built on SpotOn&#x27;s connected POS/Reserve/Teamwork data (open beta since June 2026, GA plan…</p>
+<a class="view-link" href="https://www.spoton.com" target="_blank" rel="noopener">Visit SpotOn &rarr;</a>
+</div>
+<div class="model-card cat-a">
+<div class="provider">Square (Block) POS</div>
+<div class="model-name">Square (Block)</div>
+<div class="release-date">Block, Inc. &middot; Oakland, California, USA</div>
+<div class="pill-row"><span class="pill">QSR + Retail</span><span class="pill">Advanced AI</span></div>
+<div class="spec-row"><span class="spec-label">Target customers</span><span class="spec-value">Solo/SMB through multi-location and enterprise, with a Febru…</span></div>
+<div class="spec-row"><span class="spec-label">Pricing model</span><span class="spec-value">Square for Restaurants: Free $0, Plus $49/month per location…</span></div>
+<p class="editor-note">Square AI is a free, conversational assistant built into the platform that lets merchants ask anything about their business data without hunting through reports, surfaces trend guidance using local weather/events/news, a…</p>
+<a class="view-link" href="https://squareup.com" target="_blank" rel="noopener">Visit Square (Block) &rarr;</a>
+</div>
+<div class="model-card cat-a">
+<div class="provider">Toast POS</div>
+<div class="model-name">Toast</div>
+<div class="release-date">Independent (NYSE: TOST) &middot; Boston, Massachusetts, USA</div>
+<div class="pill-row"><span class="pill">QSR + Retail</span><span class="pill">Advanced AI</span></div>
+<div class="spec-row"><span class="spec-label">Target customers</span><span class="spec-value">Independents/SMB through multi-unit enterprise (~180,000 tot…</span></div>
+<div class="spec-row"><span class="spec-label">Pricing model</span><span class="spec-value">Starter Kit $0/month (1 location); Point of Sale from $69/mo…</span></div>
+<p class="editor-note">Toast IQ is an AI intelligence engine layered on the POS. Its AI assistant answers natural-language questions about sales, low stock and margin opportunities, flags slow-moving items, and delivers pricing/restocking insi…</p>
+<a class="view-link" href="https://pos.toasttab.com" target="_blank" rel="noopener">Visit Toast &rarr;</a>
+</div>
+<div class="model-card cat-c">
+<div class="provider">TouchBistro POS</div>
+<div class="model-name">TouchBistro</div>
+<div class="release-date">Harris (Constellation Software group) &middot; Toronto, Ontario, Canada</div>
+<div class="pill-row"><span class="pill">QSR</span><span class="pill">No AI features yet</span></div>
+<div class="spec-row"><span class="spec-label">Target customers</span><span class="spec-value">Independent and small-chain restaurants (16,000+ restaurants…</span></div>
+<div class="spec-row"><span class="spec-label">Pricing model</span><span class="spec-value">Flat monthly subscription per restaurant starting at $69/mon…</span></div>
+<p class="editor-note">No dedicated branded AI reporting, forecasting, or anomaly-detection product was confirmed. Core reporting is a suite of 50+ real-time cloud reports rather than an AI layer. The closest AI-adjacent capability is TouchBis…</p>
+<a class="view-link" href="https://www.touchbistro.com" target="_blank" rel="noopener">Visit TouchBistro &rarr;</a>
+</div>
+</div>
+</div>
+
+<div class="tab-panel" id="tab-directory">
+<h2 class="section-title">Vendor Directory</h2>
+<div class="comparison-wrapper">
+<table class="comparison-table">
+<thead><tr><th>Vendor</th><th>Segment</th><th>Parent company</th><th>HQ</th><th>AI maturity</th><th>Link</th></tr></thead>
+<tbody>
+<tr>
+<td>Cegid Retail (Y2)</td>
+<td>Mid-Market Retail</td>
+<td>Silver Lake / KKR (private equity)</td>
+<td>Lyon, France</td>
+<td class="mono">Advanced AI</td>
+<td><a class="view-link" href="https://www.cegid.com/global/" target="_blank" rel="noopener">Website &rarr;</a></td>
+</tr><tr>
+<td>Clover (Fiserv)</td>
+<td>QSR + Retail</td>
+<td>Fiserv, Inc.</td>
+<td>Sunnyvale, California, USA</td>
+<td class="mono">Basic AI</td>
+<td><a class="view-link" href="https://www.clover.com" target="_blank" rel="noopener">Website &rarr;</a></td>
+</tr><tr>
+<td>Epicor Eagle</td>
+<td>Mid-Market Retail</td>
+<td>CVC and Clayton, Dubilier &amp; Rice (CD&amp;R)</td>
+<td>Austin, Texas, USA</td>
+<td class="mono">Advanced AI</td>
+<td><a class="view-link" href="https://www.epicor.com/en-us/products/retail-management-systems-rms/eagle/" target="_blank" rel="noopener">Website &rarr;</a></td>
+</tr><tr>
+<td>Heartland Retail</td>
+<td>Mid-Market Retail</td>
+<td>Global Payments Inc.</td>
+<td>Atlanta, Georgia, USA</td>
+<td class="mono">No AI features yet</td>
+<td><a class="view-link" href="https://www.heartland.us" target="_blank" rel="noopener">Website &rarr;</a></td>
+</tr><tr>
+<td>Lightspeed Commerce</td>
+<td>QSR + Retail</td>
+<td>Independent (NYSE/TSX: LSPD)</td>
+<td>Montreal, Quebec, Canada</td>
+<td class="mono">Advanced AI</td>
+<td><a class="view-link" href="https://www.lightspeedhq.com" target="_blank" rel="noopener">Website &rarr;</a></td>
+</tr><tr>
+<td>NCR Voyix</td>
+<td>QSR + Retail</td>
+<td>Independent (NYSE: VYX)</td>
+<td>Atlanta, Georgia, USA</td>
+<td class="mono">Advanced AI</td>
+<td><a class="view-link" href="https://www.ncrvoyix.com" target="_blank" rel="noopener">Website &rarr;</a></td>
+</tr><tr>
+<td>Oracle MICROS Simphony</td>
+<td>QSR</td>
+<td>Oracle Corporation</td>
+<td>Austin, Texas, USA</td>
+<td class="mono">Advanced AI</td>
+<td><a class="view-link" href="https://www.oracle.com/food-beverage/micros/" target="_blank" rel="noopener">Website &rarr;</a></td>
+</tr><tr>
+<td>PAR Technology (PAR POS)</td>
+<td>QSR</td>
+<td>Independent (NYSE: PAR)</td>
+<td>New Hartford, New York, USA</td>
+<td class="mono">Advanced AI</td>
+<td><a class="view-link" href="https://partech.com" target="_blank" rel="noopener">Website &rarr;</a></td>
+</tr><tr>
+<td>Qu (Qu Beyond)</td>
+<td>QSR</td>
+<td>Independent (private)</td>
+<td>Arlington, Virginia, USA</td>
+<td class="mono">Advanced AI</td>
+<td><a class="view-link" href="https://www.qubeyond.com" target="_blank" rel="noopener">Website &rarr;</a></td>
+</tr><tr>
+<td>Revel Systems</td>
+<td>QSR + Retail</td>
+<td>Shift4 Payments</td>
+<td>Center Valley, Pennsylvania, USA (via parent Shift4)</td>
+<td class="mono">No AI features yet</td>
+<td><a class="view-link" href="https://www.shift4.com" target="_blank" rel="noopener">Website &rarr;</a></td>
+</tr><tr>
+<td>Shopify POS</td>
+<td>Mid-Market Retail</td>
+<td>Shopify Inc.</td>
+<td>Ottawa, Ontario, Canada</td>
+<td class="mono">Advanced AI</td>
+<td><a class="view-link" href="https://www.shopify.com/pos" target="_blank" rel="noopener">Website &rarr;</a></td>
+</tr><tr>
+<td>SpotOn</td>
+<td>QSR</td>
+<td>Independent (private; backed by Dragoneer, a16z, DST Global, Franklin Templeton)</td>
+<td>San Francisco, California, USA</td>
+<td class="mono">Advanced AI</td>
+<td><a class="view-link" href="https://www.spoton.com" target="_blank" rel="noopener">Website &rarr;</a></td>
+</tr><tr>
+<td>Square (Block)</td>
+<td>QSR + Retail</td>
+<td>Block, Inc.</td>
+<td>Oakland, California, USA</td>
+<td class="mono">Advanced AI</td>
+<td><a class="view-link" href="https://squareup.com" target="_blank" rel="noopener">Website &rarr;</a></td>
+</tr><tr>
+<td>Toast</td>
+<td>QSR + Retail</td>
+<td>Independent (NYSE: TOST)</td>
+<td>Boston, Massachusetts, USA</td>
+<td class="mono">Advanced AI</td>
+<td><a class="view-link" href="https://pos.toasttab.com" target="_blank" rel="noopener">Website &rarr;</a></td>
+</tr><tr>
+<td>TouchBistro</td>
+<td>QSR</td>
+<td>Harris (Constellation Software group)</td>
+<td>Toronto, Ontario, Canada</td>
+<td class="mono">No AI features yet</td>
+<td><a class="view-link" href="https://www.touchbistro.com" target="_blank" rel="noopener">Website &rarr;</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+
+<div class="tab-panel" id="tab-updates">
+<h2 class="section-title">Weekly Updates</h2>
+<p class="dim" style="margin-bottom:var(--space-5);">Product launches, partnerships, funding and market moves across all 15 tracked POS vendors — refreshed weekly.</p>
+<div class="changelog">
+<div class="changelog-entry">
+<div class="changelog-date">2026-09-08</div>
+<div class="changelog-content">
+<div class="title">SpotOn &mdash; Maple and SpotOn Partner to Modernize the Restaurant Phone <span class="pill" style="color:var(--badge-change);border-color:var(--badge-change)">medium impact</span></div>
+<div class="detail">SpotOn partnered with voice-AI platform Maple, whose AI voice agent answers calls the restaurant can&#x27;t get to. &mdash; <a href="https://lasvegassun.com/news/2026/sep/08/maple-and-spoton-partner-to-modernize-the-restaura/" target="_blank" rel="noopener">Las Vegas Sun</a></div>
+</div>
+</div><div class="changelog-entry">
+<div class="changelog-date">2026-09-07</div>
+<div class="changelog-content">
+<div class="title">Cegid Retail (Y2) &mdash; Summer 2026 Accelerates Three Major Retail Trends: Omnichannel, Store Efficiency, and Premium <span class="pill" style="color:var(--badge-change);border-color:var(--badge-change)">medium impact</span></div>
+<div class="detail">Cegid Retail data reveals the new market reality shaping specialty and luxury retail. &mdash; <a href="https://www.cegid.com/global/" target="_blank" rel="noopener">Cegid</a></div>
+</div>
+</div><div class="changelog-entry">
+<div class="changelog-date">2026-09-03</div>
+<div class="changelog-content">
+<div class="title">Clover (Fiserv) &mdash; Fiserv launches Clover App in Argentina <span class="pill" style="color:var(--badge-new);border-color:var(--badge-new)">low impact</span></div>
+<div class="detail">An application for small merchants that lets them collect payments via a virtual account, manage sales and administer funds from a mobile phone. &mdash; <a href="https://www.infobae.com/economia/networking/2026/09/03/fiserv-lanzo-clover-app-para-pequenos-comercios/" target="_blank" rel="noopener">Infobae</a></div>
+</div>
+</div><div class="changelog-entry">
+<div class="changelog-date">2026-09-01</div>
+<div class="changelog-content">
+<div class="title">PAR Technology (PAR POS) &mdash; PAR Technology Launches Guest360, Bringing Unified Guest Understanding to Every Restaurant Transaction <span class="pill" style="color:var(--badge-change);border-color:var(--badge-change)">medium impact</span></div>
+<div class="detail">New guest-data product unifying customer understanding across every transaction touchpoint. &mdash; <a href="https://partech.com/investor-relations/" target="_blank" rel="noopener">PAR Investor Relations</a></div>
+</div>
+</div><div class="changelog-entry">
+<div class="changelog-date">2026-09-01</div>
+<div class="changelog-content">
+<div class="title">Heartland Retail &mdash; Heartland processing fee increases take effect <span class="pill" style="color:var(--badge-change);border-color:var(--badge-change)">medium impact</span></div>
+<div class="detail">Heartland notified merchants of increases effective September 1, 2026, following Global Payments discount-rate increases of 1% to 2.25%. &mdash; <a href="https://koronapos.com/blog/global-payments-rate-increase-2026/" target="_blank" rel="noopener">Korona POS</a></div>
+</div>
+</div><div class="changelog-entry">
+<div class="changelog-date">2026-08-18</div>
+<div class="changelog-content">
+<div class="title">Square (Block) &mdash; Square and OpenTable Expand Partnership to Bridge Restaurant Reservation and Payment Data <span class="pill" style="color:var(--badge-change);border-color:var(--badge-change)">medium impact</span></div>
+<div class="detail">Deepened partnership connecting reservation and payment data for restaurant operators. &mdash; <a href="https://www.merchantseye.com/companies/square" target="_blank" rel="noopener">Merchants Eye</a></div>
+</div>
+</div><div class="changelog-entry">
+<div class="changelog-date">2026-08-14</div>
+<div class="changelog-content">
+<div class="title">NCR Voyix &mdash; AS Watson Expands Partnership With NCR Voyix Through Global Voyix Commerce Platform Agreement <span class="pill" style="color:var(--badge-deprecation);border-color:var(--badge-deprecation)">high impact</span></div>
+<div class="detail">The global health-and-beauty retailer expanded its NCR Voyix relationship across Europe and Asia via a global platform agreement. &mdash; <a href="https://www.ncrvoyix.com/newsroom/as-watson-expands-partnership-with-ncr-voyix-through-global-voyix-commerce-platform-agreement" target="_blank" rel="noopener">NCR Voyix Newsroom</a></div>
+</div>
+</div><div class="changelog-entry">
+<div class="changelog-date">2026-08-11</div>
+<div class="changelog-content">
+<div class="title">TouchBistro &mdash; TouchBistro Launches TouchBistro One: All-in-One Handheld Device Built to Streamline Restaurants <span class="pill" style="color:var(--badge-change);border-color:var(--badge-change)">medium impact</span></div>
+<div class="detail">A palm-sized handheld combining order management, payment processing and receipt printing with full-shift battery life. &mdash; <a href="https://markets.businessinsider.com/news/stocks/touchbistro-launches-touchbistro-one-all-in-one-handheld-device-built-to-streamline-restaurants-1036440440" target="_blank" rel="noopener">Business Insider</a></div>
+</div>
+</div><div class="changelog-entry">
+<div class="changelog-date">2026-08-11</div>
+<div class="changelog-content">
+<div class="title">Epicor Eagle &mdash; Epicor Announces Vaibhav Vohra as Chief Executive Officer <span class="pill" style="color:var(--badge-change);border-color:var(--badge-change)">medium impact</span></div>
+<div class="detail">Vohra becomes CEO effective October 1, 2026. &mdash; <a href="https://www.epicor.com/en-us/newsroom/news-releases/" target="_blank" rel="noopener">Epicor Newsroom</a></div>
+</div>
+</div><div class="changelog-entry">
+<div class="changelog-date">2026-08-10</div>
+<div class="changelog-content">
+<div class="title">Epicor Eagle &mdash; What&#x27;s New in Epicor Eagle Release 36 <span class="pill" style="color:var(--badge-new);border-color:var(--badge-new)">low impact</span></div>
+<div class="detail">New features and enhancements shipped in the Eagle retail platform&#x27;s Release 36. &mdash; <a href="https://www.epicor.com/en-us/blog/industries/whats-new-in-epicor-eagle-release-36/" target="_blank" rel="noopener">Epicor</a></div>
+</div>
+</div><div class="changelog-entry">
+<div class="changelog-date">2026-08-06</div>
+<div class="changelog-content">
+<div class="title">Square (Block) &mdash; Square and Google Expand Partnership to Launch AI-Driven Food Ordering via Ask Maps <span class="pill" style="color:var(--badge-change);border-color:var(--badge-change)">medium impact</span></div>
+<div class="detail">New integration lets consumers order food through Google&#x27;s Ask Maps AI experience, flowing orders into Square POS. &mdash; <a href="https://www.merchantseye.com/companies/square" target="_blank" rel="noopener">Merchants Eye</a></div>
+</div>
+</div><div class="changelog-entry">
+<div class="changelog-date">2026-08-06</div>
+<div class="changelog-content">
+<div class="title">PAR Technology (PAR POS) &mdash; PAR Technology Corporation Announces Second Quarter 2026 Results <span class="pill" style="color:var(--badge-deprecation);border-color:var(--badge-deprecation)">high impact</span></div>
+<div class="detail">Revenue rose 19% year over year to $133.4M and ARR grew 17% to $338.0M, with adjusted EBITDA up 158% on AI platform growth. &mdash; <a href="https://www.businesswire.com/news/home/20260806432665/en/PAR-Technology-Corporation-Announces-Second-Quarter-2026-Results" target="_blank" rel="noopener">Business Wire</a></div>
+</div>
+</div><div class="changelog-entry">
+<div class="changelog-date">2026-08-06</div>
+<div class="changelog-content">
+<div class="title">Revel Systems &mdash; Shift4 Q2 2026 Results <span class="pill" style="color:var(--badge-change);border-color:var(--badge-change)">medium impact</span></div>
+<div class="detail">Parent Shift4 reported gross revenue of $1,295M and beat Q2 2026 estimates. &mdash; <a href="https://www.fool.com/earnings/call-transcripts/2026/08/13/shift4-payments-four-q2-2026-earnings-call-transcript/" target="_blank" rel="noopener">Motley Fool</a></div>
+</div>
+</div><div class="changelog-entry">
+<div class="changelog-date">2026-08-05</div>
+<div class="changelog-content">
+<div class="title">NCR Voyix &mdash; NCR Voyix Reports Second Quarter 2026 Results <span class="pill" style="color:var(--badge-deprecation);border-color:var(--badge-deprecation)">high impact</span></div>
+<div class="detail">Q2 revenue of $523M beat estimates and Remaining Contract Value for Voyix Commerce Platform applications reached ~$286M, up 65% year over year. &mdash; <a href="https://www.businesswire.com/news/home/20260804577899/en/NCR-Voyix-Reports-Second-Quarter-2026-Results" target="_blank" rel="noopener">Business Wire</a></div>
+</div>
+</div><div class="changelog-entry">
+<div class="changelog-date">2026-08-04</div>
+<div class="changelog-content">
+<div class="title">Toast &mdash; Toast Announces Second Quarter 2026 Financial Results <span class="pill" style="color:var(--badge-deprecation);border-color:var(--badge-deprecation)">high impact</span></div>
+<div class="detail">Toast added ~9,500 net new locations, reached ~180,000 total locations and grew ARR 25% to $2.4B, with net income of $154M. &mdash; <a href="https://www.businesswire.com/news/home/20260108083521/en/Toast-Delivers-Precision-Insights-Action-and-Efficiency-for-Retailers" target="_blank" rel="noopener">Toast Investor Relations</a></div>
+</div>
+</div><div class="changelog-entry">
+<div class="changelog-date">2026-08-02</div>
+<div class="changelog-content">
+<div class="title">Epicor Eagle &mdash; Epicor Prism Launches Across Australia and New Zealand <span class="pill" style="color:var(--badge-change);border-color:var(--badge-change)">medium impact</span></div>
+<div class="detail">Bringing embedded, industry-specific AI to manufacturers and distributors in ANZ. &mdash; <a href="https://www.epicor.com/en-us/newsroom/news-releases/" target="_blank" rel="noopener">Epicor Newsroom</a></div>
+</div>
+</div><div class="changelog-entry">
+<div class="changelog-date">2026-07-27</div>
+<div class="changelog-content">
+<div class="title">SpotOn &mdash; SpotOn Highlights Q2 2026 Momentum with Proactive AI and Faster Cash <span class="pill" style="color:var(--badge-deprecation);border-color:var(--badge-deprecation)">high impact</span></div>
+<div class="detail">Launched SpotOn Profit AI, Rapid Fund (card deposits under 30 minutes after batch-out), SMS marketing and a bi-directional OpenTable integration. &mdash; <a href="https://www.spoton.com/blog/q2-2026-proactive-ai-faster-cash/" target="_blank" rel="noopener">SpotOn</a></div>
+</div>
+</div><div class="changelog-entry">
+<div class="changelog-date">2026-07-27</div>
+<div class="changelog-content">
+<div class="title">Qu (Qu Beyond) &mdash; Qu launches Qu Pay to unify restaurant payments and guest data <span class="pill" style="color:var(--badge-change);border-color:var(--badge-change)">medium impact</span></div>
+<div class="detail">An embedded payment solution combining processing with guest data. &mdash; <a href="https://www.fastcasual.com/companies/qu/media/" target="_blank" rel="noopener">Fast Casual</a></div>
+</div>
+</div><div class="changelog-entry">
+<div class="changelog-date">2026-07-17</div>
+<div class="changelog-content">
+<div class="title">Lightspeed Commerce &mdash; Lightspeed Commerce Advances Unified Commerce Vision with New AI, Payments, Fulfillment and Operations Innovations <span class="pill" style="color:var(--badge-deprecation);border-color:var(--badge-deprecation)">high impact</span></div>
+<div class="detail">New capabilities across Lightspeed Retail and Restaurant including a Klaviyo integration, AI Blog Builder, AI section generator, Lightspeed Scanner cross-sell, omnichannel customer accounts and a NuORDER brand sales overview. &mdash; <a href="https://www.prnewswire.com/news-releases/lightspeed-commerce-advances-unified-commerce-vision-with-new-ai-payments-fulfillment-and-operations-innovations-302828180.html" target="_blank" rel="noopener">PR Newswire</a></div>
+</div>
+</div><div class="changelog-entry">
+<div class="changelog-date">2026-07-07</div>
+<div class="changelog-content">
+<div class="title">NCR Voyix &mdash; Pizza Ranch Selects NCR Voyix to Power Next-Generation Restaurant Operations Across Its System <span class="pill" style="color:var(--badge-change);border-color:var(--badge-change)">medium impact</span></div>
+<div class="detail">Pizza Ranch chose the Voyix Commerce Platform to modernize restaurant operations system-wide. &mdash; <a href="https://www.ncrvoyix.com/newsroom" target="_blank" rel="noopener">NCR Voyix Newsroom</a></div>
+</div>
+</div><div class="changelog-entry">
+<div class="changelog-date">2026-07-07</div>
+<div class="changelog-content">
+<div class="title">TouchBistro &mdash; Harris Acquires TouchBistro Inc. <span class="pill" style="color:var(--badge-deprecation);border-color:var(--badge-deprecation)">high impact</span></div>
+<div class="detail">Harris acquired TouchBistro and its POS/restaurant management business, which powers 16,000+ restaurants in 100+ countries. &mdash; <a href="https://www.harriscomputer.com/news/harris-acquires-touchbistro" target="_blank" rel="noopener">Harris</a></div>
+</div>
+</div><div class="changelog-entry">
+<div class="changelog-date">2026-07-01</div>
+<div class="changelog-content">
+<div class="title">Square (Block) &mdash; Square Launches ChatGPT and Claude Integrations to Drive AI-Powered Merchant Discovery <span class="pill" style="color:var(--badge-deprecation);border-color:var(--badge-deprecation)">high impact</span></div>
+<div class="detail">Square rolled out a ChatGPT app and Claude plugin surfacing seller catalogs inside AI chats, with orders flowing into existing Square POS and reporting. &mdash; <a href="https://ecommerceparadise.com/paradise-report-2026-07-08/" target="_blank" rel="noopener">Ecommerce Paradise</a></div>
+</div>
+</div><div class="changelog-entry">
+<div class="changelog-date">2026-06-23</div>
+<div class="changelog-content">
+<div class="title">Qu (Qu Beyond) &mdash; Paytronix and Qu Further Integration Enabling Advanced Omnichannel Ordering and Menu Management <span class="pill" style="color:var(--badge-new);border-color:var(--badge-new)">low impact</span></div>
+<div class="detail">Paytronix upgraded its integration with Qu for guest engagement and digital ordering. &mdash; <a href="https://www.globenewswire.com/news-release/2026/06/23/3316041/0/en/paytronix-and-qu-further-integration-enabling-advanced-omnichannel-ordering-and-menu-management.html" target="_blank" rel="noopener">GlobeNewswire</a></div>
+</div>
+</div><div class="changelog-entry">
+<div class="changelog-date">2026-06-22</div>
+<div class="changelog-content">
+<div class="title">Shopify POS &mdash; Shopify Retail Roundup (v11.8 &amp; 11.9) <span class="pill" style="color:var(--badge-new);border-color:var(--badge-new)">low impact</span></div>
+<div class="detail">The Verifone Victa Mobile POS device opened for pre-order in the US and Canada, shipping from August. &mdash; <a href="https://www.shopify.com/blog/shopify-retail-roundup-june-2026" target="_blank" rel="noopener">Shopify</a></div>
+</div>
+</div><div class="changelog-entry">
+<div class="changelog-date">2026-06-17</div>
+<div class="changelog-content">
+<div class="title">Shopify POS &mdash; Shopify Spring &#x27;26 Edition <span class="pill" style="color:var(--badge-deprecation);border-color:var(--badge-deprecation)">high impact</span></div>
+<div class="detail">More than 150-215 launches centered on AI, retail, payments, marketing and developer platforms, with Sidekick moved onto every admin screen and opened to third-party apps, plus an Agentic Plan for AI shopping buyers in ChatGPT, Copilot and Meta. &mdash; <a href="https://www.digitalapplied.com/blog/shopify-spring-2026-edition-sidekick-campaign-autopilot-ai" target="_blank" rel="noopener">Digital Applied</a></div>
+</div>
+</div><div class="changelog-entry">
+<div class="changelog-date">2026-06-17</div>
+<div class="changelog-content">
+<div class="title">Shopify POS &mdash; Sidekick Can Now Tell You Why Your Retail Store Was Slow on Saturday <span class="pill" style="color:var(--badge-change);border-color:var(--badge-change)">medium impact</span></div>
+<div class="detail">Avia by Retailogists became one of the first apps selected to integrate with Sidekick, bringing physical-store intelligence into Shopify&#x27;s AI assistant. &mdash; <a href="https://www.businesswire.com/news/home/20260617517971/en/Sidekick-Can-Now-Tell-You-Why-Your-Retail-Store-Was-Slow-on-Saturday" target="_blank" rel="noopener">Business Wire</a></div>
+</div>
+</div><div class="changelog-entry">
+<div class="changelog-date">2026-06-15</div>
+<div class="changelog-content">
+<div class="title">Revel Systems &mdash; Revel website now redirects to Shift4&#x27;s platform <span class="pill" style="color:var(--badge-deprecation);border-color:var(--badge-deprecation)">high impact</span></div>
+<div class="detail">Shift4 has said it plans to roll Revel&#x27;s best features into its own platform, with the Revel brand being absorbed into SkyTab POS. &mdash; <a href="https://koronapos.com/blog/what-happened-to-revel-pos/" target="_blank" rel="noopener">Korona POS</a></div>
+</div>
+</div><div class="changelog-entry">
+<div class="changelog-date">2026-06-10</div>
+<div class="changelog-content">
+<div class="title">Cegid Retail (Y2) &mdash; Cegid Unveils Cegid Retail One: A Unified, AI-Powered Experience to Streamline Store Operations <span class="pill" style="color:var(--badge-deprecation);border-color:var(--badge-deprecation)">high impact</span></div>
+<div class="detail">New unified store-operations experience centered on AI. &mdash; <a href="https://www.cegid.com/global/press-releases/" target="_blank" rel="noopener">Cegid</a></div>
+</div>
+</div><div class="changelog-entry">
+<div class="changelog-date">2026-06-08</div>
+<div class="changelog-content">
+<div class="title">Cegid Retail (Y2) &mdash; Cegid Closes Acquisition of Shine to Create Europe&#x27;s First Complete AI-Driven Platform for SMBs and Accountants <span class="pill" style="color:var(--badge-change);border-color:var(--badge-change)">medium impact</span></div>
+<div class="detail">Acquisition expands Cegid&#x27;s AI-driven finance and accounting capabilities for SMBs across Europe. &mdash; <a href="https://finance.yahoo.com/sectors/technology/articles/cegid-closes-acquisition-shine-create-072800658.html" target="_blank" rel="noopener">Yahoo Finance</a></div>
+</div>
+</div><div class="changelog-entry">
+<div class="changelog-date">2026-06-02</div>
+<div class="changelog-content">
+<div class="title">SpotOn &mdash; SpotOn Introduces Profit AI <span class="pill" style="color:var(--badge-change);border-color:var(--badge-change)">medium impact</span></div>
+<div class="detail">Open beta of the proactive profit-recommendation AI for restaurant clients. &mdash; <a href="https://www.spoton.com/blog/spoton-introduces-profit-ai/" target="_blank" rel="noopener">SpotOn</a></div>
+</div>
+</div><div class="changelog-entry">
+<div class="changelog-date">2026-05-21</div>
+<div class="changelog-content">
+<div class="title">Lightspeed Commerce &mdash; Lightspeed Announces Fourth Quarter and Full Year 2026 Financial Results <span class="pill" style="color:var(--badge-change);border-color:var(--badge-change)">medium impact</span></div>
+<div class="detail">Q4 revenue of $290.8M and gross profit of $129.1M, both up 15% year over year and above outlook, with $55.5M cash flow from operations. &mdash; <a href="https://www.prnewswire.com/news-releases/lightspeed-announces-fourth-quarter-and-full-year-2026-financial-results-and-provides-outlook-for-fiscal-2027-302778407.html" target="_blank" rel="noopener">PR Newswire</a></div>
+</div>
+</div><div class="changelog-entry">
+<div class="changelog-date">2026-05-16</div>
+<div class="changelog-content">
+<div class="title">Clover (Fiserv) &mdash; Fiserv Investor Day unveils a &quot;One Fiserv&quot; turnaround plan <span class="pill" style="color:var(--badge-change);border-color:var(--badge-change)">medium impact</span></div>
+<div class="detail">Focused on fixing client service and delivery while reigniting growth through AI, Clover and tighter capital allocation. &mdash; <a href="https://finance.yahoo.com/markets/stocks/articles/fiserv-investor-day-sets-ai-010327577.html" target="_blank" rel="noopener">Yahoo Finance</a></div>
+</div>
+</div><div class="changelog-entry">
+<div class="changelog-date">2026-05-12</div>
+<div class="changelog-content">
+<div class="title">Clover (Fiserv) &mdash; Fiserv Expands Clover&#x27;s Restaurant Portfolio with New Fine Dining Solution, Clover Reserve Powered by Tabit <span class="pill" style="color:var(--badge-deprecation);border-color:var(--badge-deprecation)">high impact</span></div>
+<div class="detail">An enterprise-grade fine-dining solution with multi-course pacing, advanced coursing, tableside check management and Tabit&#x27;s mobile-first AI platform. &mdash; <a href="https://investors.fiserv.com/news-releases/news-release-details/fiserv-expands-clovers-restaurant-portfolio-new-fine-dining" target="_blank" rel="noopener">Fiserv</a></div>
+</div>
+</div><div class="changelog-entry">
+<div class="changelog-date">2026-05-05</div>
+<div class="changelog-content">
+<div class="title">Toast &mdash; Toast Debuts Toast IQ Grow to Take On Marketing and Drive Demand for Operators <span class="pill" style="color:var(--badge-change);border-color:var(--badge-change)">medium impact</span></div>
+<div class="detail">A marketing product built around Toast&#x27;s first AI agent (Marketing Agent, in beta) plus a dedicated human marketing success manager, with 20+ updates spanning email, SMS, social and paid channels. &mdash; <a href="https://www.businesswire.com/news/home/20260505034143/en/Toast-Debuts-Toast-IQ-Grow-to-Take-On-Marketing-and-Drive-Demand-for-Operators" target="_blank" rel="noopener">Business Wire</a></div>
+</div>
+</div><div class="changelog-entry">
+<div class="changelog-date">2026-05-05</div>
+<div class="changelog-content">
+<div class="title">TouchBistro &mdash; TouchBistro Unveils 2026 Patio Season Guide <span class="pill" style="color:var(--badge-new);border-color:var(--badge-new)">low impact</span></div>
+<div class="detail">Seasonal guide to help restaurants capitalize on a record-setting summer patio season. &mdash; <a href="https://www.businesswire.com/news/home/20260505969663/en/TouchBistro-Unveils-2026-Patio-Season-Guide-to-Help-Restaurants-Capitalize-on-a-Record-Setting-Summer" target="_blank" rel="noopener">Business Wire</a></div>
+</div>
+</div><div class="changelog-entry">
+<div class="changelog-date">2026-04-20</div>
+<div class="changelog-content">
+<div class="title">Qu (Qu Beyond) &mdash; Qu Introduces Intelligent Commerce Platform to Help Restaurants Deploy AI Without Compromising Margins <span class="pill" style="color:var(--badge-deprecation);border-color:var(--badge-deprecation)">high impact</span></div>
+<div class="detail">An industry-first edge-based approach moving AI intelligence into the store and core operations, announced at the Restaurant Leadership Conference. &mdash; <a href="https://www.businesswire.com/news/home/20260415586298/en/Qu-Introduces-Intelligent-Commerce-Platform-to-Help-Restaurants-Deploy-AI-Without-Compromising-Margins" target="_blank" rel="noopener">Business Wire</a></div>
+</div>
+</div><div class="changelog-entry">
+<div class="changelog-date">2026-04-14</div>
+<div class="changelog-content">
+<div class="title">Toast &mdash; Toast launches an all-in-one drive-thru system <span class="pill" style="color:var(--badge-change);border-color:var(--badge-change)">medium impact</span></div>
+<div class="detail">Toast Drive-Thru bundles hardware, drive-thru POS mode with vehicle ID and lane tagging, digital menu boards, speed-of-service reporting and AI voice ordering via partners such as Incept AI. &mdash; <a href="https://www.nrn.com/restaurant-technology/toast-launches-an-all-in-one-drive-thru-system" target="_blank" rel="noopener">Nation&#x27;s Restaurant News</a></div>
+</div>
+</div><div class="changelog-entry">
+<div class="changelog-date">2026-04-10</div>
+<div class="changelog-content">
+<div class="title">Lightspeed Commerce &mdash; Lightspeed expands Mobile Pay in Quebec and adds an AI tool for retail <span class="pill" style="color:var(--badge-new);border-color:var(--badge-new)">low impact</span></div>
+<div class="detail">Two product updates improving workflow automation for Canadian hospitality and retail. &mdash; <a href="https://technx.ca/lightspeed-expands-mobile-pay-in-quebec-adds-ai-tool-for-retail" target="_blank" rel="noopener">TechNX</a></div>
+</div>
+</div><div class="changelog-entry">
+<div class="changelog-date">2026-03-31</div>
+<div class="changelog-content">
+<div class="title">Oracle MICROS Simphony &mdash; Oracle and NetSuite Deliver New AI-Powered Solution for Restaurant Operations <span class="pill" style="color:var(--badge-change);border-color:var(--badge-change)">medium impact</span></div>
+<div class="detail">A unified solution that centralizes key back-office functions for restaurant and hospitality companies. &mdash; <a href="https://www.oracle.com/news/announcement/oracle-and-netsuite-deliver-new-ai-powered-solution-for-restaurant-operations-2026-03-31/" target="_blank" rel="noopener">Oracle</a></div>
+</div>
+</div><div class="changelog-entry">
+<div class="changelog-date">2026-03-18</div>
+<div class="changelog-content">
+<div class="title">Oracle MICROS Simphony &mdash; New Oracle AI Smart Assistant Capabilities Help Restaurants Streamline Operations and Support <span class="pill" style="color:var(--badge-deprecation);border-color:var(--badge-deprecation)">high impact</span></div>
+<div class="detail">Announced at the Oracle Restaurants Summit in Chicago, extending Simphony&#x27;s embedded generative-AI assistant to resolve technical and operational issues in real time. &mdash; <a href="https://www.oracle.com/news/announcement/new-oracle-ai-smart-assistant-capabilities-help-restaurants-streamline-operations-and-support-2026-03-18/" target="_blank" rel="noopener">Oracle</a></div>
+</div>
+</div><div class="changelog-entry">
+<div class="changelog-date">2026-03-18</div>
+<div class="changelog-content">
+<div class="title">Oracle MICROS Simphony &mdash; Oracle expands Simphony Cloud with Restaurant Suites Management and Mobile Order and Pay <span class="pill" style="color:var(--badge-change);border-color:var(--badge-change)">medium impact</span></div>
+<div class="detail">New modules unify suite operations, ordering, billing and guest preferences for stadiums and premium hospitality venues. &mdash; <a href="https://www.stocktitan.net/news/ORCL/fans-score-with-new-oracle-suite-service-and-mobile-ordering-8qrlh9kgxc30.html" target="_blank" rel="noopener">Stock Titan</a></div>
+</div>
+</div><div class="changelog-entry">
+<div class="changelog-date">2026-02-20</div>
+<div class="changelog-content">
+<div class="title">Heartland Retail &mdash; Global Payments acquires Worldpay <span class="pill" style="color:var(--badge-deprecation);border-color:var(--badge-deprecation)">high impact</span></div>
+<div class="detail">Global Payments acquired 100% of Worldpay Holdco for ~$6.2B in cash plus 43.3M shares while divesting its issuer business, reshaping the parent&#x27;s portfolio. &mdash; <a href="https://www.stocktitan.net/sec-filings/GPN/10-k-global-payments-inc-files-annual-report-d20adeec1a98.html" target="_blank" rel="noopener">Stock Titan</a></div>
+</div>
+</div><div class="changelog-entry">
+<div class="changelog-date">2026-01-26</div>
+<div class="changelog-content">
+<div class="title">PAR Technology (PAR POS) &mdash; PAR agrees to acquire Bridg <span class="pill" style="color:var(--badge-change);border-color:var(--badge-change)">medium impact</span></div>
+<div class="detail">Acquisition unifies loyalty and non-loyalty customer data for smarter retail and restaurant activation. &mdash; <a href="https://partech.com/press-releases/par-technology-to-acquire-bridg-bringing-loyalty-and-non-loyalty-data-together-for-smarter-retail-and-restaurant-activation/" target="_blank" rel="noopener">PAR Technology</a></div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="tab-panel" id="tab-features">
+<h2 class="section-title">AI Feature Tracker</h2>
+<p class="dim" style="margin-bottom:var(--space-5);">Every AI-powered reporting, reconciliation, forecasting and anomaly-detection feature announced by a tracked POS vendor.</p>
+<div class="changelog">
+<div class="changelog-entry">
+<div class="changelog-date">2026-07-17</div>
+<div class="changelog-content">
+<div class="title">Lightspeed Commerce &mdash; Lightspeed AI <span class="pill">reporting</span></div>
+<div class="detail">Agentic AI-powered intelligence layer letting merchants ask questions and get actionable insights and take action from their data. &mdash; <a href="https://www.lightspeedhq.com/news/lightspeed-commerce-launches-lightspeed-ai-a-new-ai-powered-intelligence-layer-for-retail-and-hospitality/" target="_blank" rel="noopener">source</a></div>
+</div>
+</div><div class="changelog-entry">
+<div class="changelog-date">2026-07-17</div>
+<div class="changelog-content">
+<div class="title">Lightspeed Commerce &mdash; Lightspeed Scanner <span class="pill">other</span></div>
+<div class="detail">Cross-sell recommendations driven by rolling 90-day market-basket analysis. &mdash; <a href="https://www.prnewswire.com/news-releases/lightspeed-commerce-advances-unified-commerce-vision-with-new-ai-payments-fulfillment-and-operations-innovations-302828180.html" target="_blank" rel="noopener">source</a></div>
+</div>
+</div><div class="changelog-entry">
+<div class="changelog-date">2026-06-17</div>
+<div class="changelog-content">
+<div class="title">Shopify POS &mdash; Shopify Sidekick <span class="pill">reporting</span></div>
+<div class="detail">AI assistant present on every admin screen, proactively surfacing suggestions; opened to third-party apps for retail-store diagnostics. &mdash; <a href="https://www.digitalapplied.com/blog/shopify-spring-2026-edition-sidekick-campaign-autopilot-ai" target="_blank" rel="noopener">source</a></div>
+</div>
+</div><div class="changelog-entry">
+<div class="changelog-date">2026-06-10</div>
+<div class="changelog-content">
+<div class="title">Cegid Retail (Y2) &mdash; Cegid Pulse <span class="pill">other</span></div>
+<div class="detail">Agentic AI letting users interact in natural language with Cegid&#x27;s retail management solutions across the business. &mdash; <a href="https://www.cegid.com/global/ai/retail/" target="_blank" rel="noopener">source</a></div>
+</div>
+</div><div class="changelog-entry">
+<div class="changelog-date">2026-06-10</div>
+<div class="changelog-content">
+<div class="title">Cegid Retail (Y2) &mdash; Cegid Retail Intelligence <span class="pill">reporting</span></div>
+<div class="detail">AI-surfaced key indicators in real time through interactive dashboards with natural-language interaction from PC or mobile. &mdash; <a href="https://www.cegid.com/global/products/cegid-retail/retail-intelligence/" target="_blank" rel="noopener">source</a></div>
+</div>
+</div><div class="changelog-entry">
+<div class="changelog-date">2026-06-02</div>
+<div class="changelog-content">
+<div class="title">SpotOn &mdash; SpotOn Profit AI <span class="pill">forecasting</span></div>
+<div class="detail">Always-on AI proactively surfacing insights most likely to move a restaurant&#x27;s bottom line, built on connected POS/Reserve/Teamwork data. &mdash; <a href="https://www.spoton.com/blog/spoton-introduces-profit-ai/" target="_blank" rel="noopener">source</a></div>
+</div>
+</div><div class="changelog-entry">
+<div class="changelog-date">2026-05-19</div>
+<div class="changelog-content">
+<div class="title">Epicor Eagle &mdash; Epicor Prism — Freight Spend Agent <span class="pill">reconciliation</span></div>
+<div class="detail">Combines ERP and shipping data to identify carrier discrepancies, reconcile variances and prevent freight leakage. &mdash; <a href="https://www.epicor.com/en-us/newsroom/news-releases/epicor-introduces-agentic-ai-stack/" target="_blank" rel="noopener">source</a></div>
+</div>
+</div><div class="changelog-entry">
+<div class="changelog-date">2026-05-19</div>
+<div class="changelog-content">
+<div class="title">Epicor Eagle &mdash; Epicor Prism — MRP Log Agent <span class="pill">other</span></div>
+<div class="detail">Explains why MRP recommendations were made, synthesizing ERP data and documents into actionable context. &mdash; <a href="https://www.epicor.com/en-us/newsroom/news-releases/epicor-introduces-agentic-ai-stack/" target="_blank" rel="noopener">source</a></div>
+</div>
+</div><div class="changelog-entry">
+<div class="changelog-date">2026-05-12</div>
+<div class="changelog-content">
+<div class="title">Clover (Fiserv) &mdash; Clover Reserve powered by Tabit <span class="pill">reporting</span></div>
+<div class="detail">Next-generation AI platform integrated into the Clover ecosystem for unified intelligence, real-time operational adaptation and real-time reporting (fine-dining tier). &mdash; <a href="https://investors.fiserv.com/news-releases/news-release-details/fiserv-expands-clovers-restaurant-portfolio-new-fine-dining" target="_blank" rel="noopener">source</a></div>
+</div>
+</div><div class="changelog-entry">
+<div class="changelog-date">2026-04-20</div>
+<div class="changelog-content">
+<div class="title">Qu (Qu Beyond) &mdash; Intelligent Commerce Platform (Kitchen Intelligence Score) <span class="pill">forecasting</span></div>
+<div class="detail">Edge-based AI layer delivering real-time kitchen intelligence scoring, production forecasting, dynamic load balancing and computer-vision bottleneck detection. &mdash; <a href="https://www.businesswire.com/news/home/20260415586298/en/Qu-Introduces-Intelligent-Commerce-Platform-to-Help-Restaurants-Deploy-AI-Without-Compromising-Margins" target="_blank" rel="noopener">source</a></div>
+</div>
+</div><div class="changelog-entry">
+<div class="changelog-date">2026-03-25</div>
+<div class="changelog-content">
+<div class="title">Square (Block) &mdash; Square AI <span class="pill">reporting</span></div>
+<div class="detail">Free conversational AI assistant letting merchants ask anything about business data without hunting through reports, with pinnable auto-updating charts. &mdash; <a href="https://squareup.com/us/en/ai" target="_blank" rel="noopener">source</a></div>
+</div>
+</div><div class="changelog-entry">
+<div class="changelog-date">2026-03-25</div>
+<div class="changelog-content">
+<div class="title">Square (Block) &mdash; Order Guide <span class="pill">reconciliation</span></div>
+<div class="detail">Automatically compares supplier prices across all suppliers on every order. &mdash; <a href="https://squareup.com/us/en/ai" target="_blank" rel="noopener">source</a></div>
+</div>
+</div><div class="changelog-entry">
+<div class="changelog-date">2026-03-18</div>
+<div class="changelog-content">
+<div class="title">Oracle MICROS Simphony &mdash; Simphony Smart Assistant <span class="pill">other</span></div>
+<div class="detail">Embedded generative-AI assistant trained on documentation and de-identified behavioral data, giving staff real-time in-context operational answers in 100+ languages. &mdash; <a href="https://www.oracle.com/news/announcement/new-oracle-ai-smart-assistant-capabilities-help-restaurants-streamline-operations-and-support-2026-03-18/" target="_blank" rel="noopener">source</a></div>
+</div>
+</div><div class="changelog-entry">
+<div class="changelog-date">2026-03-18</div>
+<div class="changelog-content">
+<div class="title">Oracle MICROS Simphony &mdash; Enterprise Cash Management Reporting <span class="pill">reconciliation</span></div>
+<div class="detail">Bank Deposits, Over/Short and Tills reports for consolidated accounting-cycle reconciliation across Simphony locations. &mdash; <a href="https://docs.oracle.com/en/industries/food-beverage/simphony/simrn/reporting_and_analytics_20_3.htm" target="_blank" rel="noopener">source</a></div>
+</div>
+</div><div class="changelog-entry">
+<div class="changelog-date">2026-01-08</div>
+<div class="changelog-content">
+<div class="title">Toast &mdash; Toast IQ AI Assistant <span class="pill">reporting</span></div>
+<div class="detail">Natural-language assistant answering what&#x27;s selling, what&#x27;s low, and where margin opportunities exist; flags depleted/inactive items and provides pricing intelligence. &mdash; <a href="https://www.businesswire.com/news/home/20260108083521/en/Toast-Delivers-Precision-Insights-Action-and-Efficiency-for-Retailers" target="_blank" rel="noopener">source</a></div>
+</div>
+</div><div class="changelog-entry">
+<div class="changelog-date">2026-01-08</div>
+<div class="changelog-content">
+<div class="title">Toast &mdash; AI Invoice Scanning <span class="pill">reconciliation</span></div>
+<div class="detail">Pulls invoice data into Toast receiving workflows to reduce manual line-item entry and keep inventory counts and costs accurate. &mdash; <a href="https://www.businesswire.com/news/home/20260108083521/en/Toast-Delivers-Precision-Insights-Action-and-Efficiency-for-Retailers" target="_blank" rel="noopener">source</a></div>
+</div>
+</div><div class="changelog-entry">
+<div class="changelog-date">2026-01-07</div>
+<div class="changelog-content">
+<div class="title">NCR Voyix &mdash; Voyix Insight with Conversational AI <span class="pill">forecasting</span></div>
+<div class="detail">AI-powered analytics with conversational search providing real-time insights, recommended actions, alerts and automated forecasting for labor and shrink. &mdash; <a href="https://www.ncrvoyix.com/newsroom/ncr-voyix-unveils-ai-accelerated-suite-of-applications-on-the-voyix-commerce-platform" target="_blank" rel="noopener">source</a></div>
+</div>
+</div><div class="changelog-entry">
+<div class="changelog-date">2026-01-07</div>
+<div class="changelog-content">
+<div class="title">NCR Voyix &mdash; Picklist Assist <span class="pill">anomaly_detection</span></div>
+<div class="detail">Computer vision/ML for PLU autosuggestion at self-checkout, reducing shrink and manual entry errors. &mdash; <a href="https://www.ncrvoyix.com/newsroom/ncr-voyix-unveils-ai-accelerated-suite-of-applications-on-the-voyix-commerce-platform" target="_blank" rel="noopener">source</a></div>
+</div>
+</div><div class="changelog-entry">
+<div class="changelog-date">2025-09-09</div>
+<div class="changelog-content">
+<div class="title">PAR Technology (PAR POS) &mdash; Coach AI (PAR AI Intelligence Suite) <span class="pill">reporting</span></div>
+<div class="detail">Intelligent assistant in PAR OPS for corporate leaders and managers; pulls live data from POS, inventory, labor and external files and returns visualizations, KPI grids and recommendations. &mdash; <a href="https://www.businesswire.com/news/home/20250909228426/en/PAR-Technology-Debuts-Coach-AI-as-the-First-Product-in-its-New-PAR-AI-Intelligence-Suite" target="_blank" rel="noopener">source</a></div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="deep-section" style="text-align:center;">
+<h2 style="margin-bottom:var(--space-2);">Researched and refreshed by AI</h2>
+<p class="dim">This dashboard is researched, written and refreshed weekly by an autonomous Perplexity Computer agent &mdash; tracking product launches, partnerships and AI feature announcements across every vendor above.</p>
+</div>
+
+<footer>
+<a href="https://partnerawesome.com" target="_blank" rel="noopener">Built by PartnerAwesome with Perplexity Computer</a>
+</footer>
+</div>
+
+<script>
+(function() {
+  var toggle = document.querySelector('[data-theme-toggle]');
+  if (!toggle) return;
+  var htmlEl = document.documentElement.hasAttribute('data-theme') ? document.documentElement : (document.getElementById('pa-register-radar') || document.body);
+  toggle.addEventListener('click', function() {
+    var cur = htmlEl.getAttribute('data-theme') || 'dark';
+    var next = cur === 'dark' ? 'light' : 'dark';
+    htmlEl.setAttribute('data-theme', next);
+  });
+})();
+
+document.querySelectorAll('.tab-btn').forEach(function(btn) {
+  btn.addEventListener('click', function() {
+    document.querySelectorAll('.tab-btn').forEach(function(b) { b.classList.remove('active'); });
+    document.querySelectorAll('.tab-panel').forEach(function(p) { p.classList.remove('active'); });
+    btn.classList.add('active');
+    document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+  });
+});
+</script>
+
+</div>
