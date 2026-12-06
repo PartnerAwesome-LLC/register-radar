@@ -215,7 +215,7 @@ index_html = f'''<!DOCTYPE html>
 </style>
 </head>
 <body>
-<!-- Dashboard: Register Radar. Vendors: {summary['vendorCount']}. Generated: {datetime.utcnow().isoformat()}Z -->
+<!-- Dashboard: Register Radar. Vendors: {summary['vendorCount']}. Data generated: {DATA.get('generatedAt','')} -->
 {BODY}
 </body>
 </html>'''
