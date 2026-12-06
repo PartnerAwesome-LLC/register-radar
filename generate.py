@@ -10,10 +10,13 @@ ROOT = Path(__file__).parent
 TARGET_ID = "pa-register-radar"
 LIVE_APP_URL = "https://www.perplexity.ai/computer/a/register-radar-ATYzKM5bTSK4vw2b5IiYZg"
 
-vendors = json.load(open(ROOT / "vendors.json"))
-updates = json.load(open(ROOT / "updates.json"))
-ai_features = json.load(open(ROOT / "ai-features.json"))
-summary = json.load(open(ROOT / "summary.json"))
+# Single source of truth: data.json. It bundles summary, vendors, updates and
+# aiFeatures so the refresh only has to touch one file.
+DATA = json.loads((ROOT / "data.json").read_text())
+summary = DATA["summary"]
+vendors = DATA["vendors"]
+updates = DATA["updates"]
+ai_features = DATA["aiFeatures"]
 
 vendor_by_id = {v["id"]: v for v in vendors}
 base_css = (ROOT / "_base_style.css").read_text()
@@ -49,12 +52,12 @@ overview_kpis = f'''<div class="model-grid" style="grid-template-columns: repeat
 <div class="model-card cat-a"><div class="provider">Vendors tracked</div><div class="model-name">{summary['vendorCount']}</div></div>
 <div class="model-card cat-b"><div class="provider">Updates logged</div><div class="model-name">{summary['updateCount']}</div></div>
 <div class="model-card cat-c"><div class="provider">AI features tracked</div><div class="model-name">{summary['aiFeatureCount']}</div></div>
-<div class="model-card cat-a"><div class="provider">High-impact this week</div><div class="model-name">{summary['highImpactThisWeek']}</div></div>
+<div class="model-card cat-a"><div class="provider">High-impact this cycle</div><div class="model-name">{summary['highImpactThisWeek']}</div></div>
 </div>'''
 
 overview_cards = "\n".join(vendor_card(v) for v in sorted(vendors, key=lambda v: v["name"]))
 overview_html = f'''<h2 class="section-title">POS Vendor Landscape — QSR &amp; Mid-Market Retail</h2>
-<p class="dim" style="margin-bottom:var(--space-5);">15 leading point-of-sale platforms tracked across Quick Service Restaurants and mid-market retail, with AI feature maturity flagged for each.</p>
+<p class="dim" style="margin-bottom:var(--space-5);">{summary["vendorCount"]} leading point-of-sale platforms tracked across Quick Service Restaurants and mid-market retail, with AI feature maturity flagged for each.</p>
 {overview_kpis}
 <div class="model-grid">
 {overview_cards}
@@ -95,8 +98,8 @@ for u in updates_sorted:
 <div class="detail">{esc(u['summary'])} &mdash; <a href="{esc(u.get('sourceUrl',''))}" target="_blank" rel="noopener">{esc(u.get('sourceName','source'))}</a></div>
 </div>
 </div>''')
-updates_html = f'''<h2 class="section-title">Weekly Updates</h2>
-<p class="dim" style="margin-bottom:var(--space-5);">Product launches, partnerships, funding and market moves across all 15 tracked POS vendors — refreshed weekly.</p>
+updates_html = f'''<h2 class="section-title">Bi-Weekly Updates</h2>
+<p class="dim" style="margin-bottom:var(--space-5);">Product launches, partnerships, funding and market moves across all 15 tracked POS vendors — refreshed every two weeks.</p>
 <div class="changelog">
 {''.join(entries)}
 </div>'''
@@ -122,7 +125,7 @@ features_html = f'''<h2 class="section-title">AI Feature Tracker</h2>
 # ---------- Info block (Perplexity-powered branding, no fragile live links) ----------
 cta_html = f'''<div class="deep-section" style="text-align:center;">
 <h2 style="margin-bottom:var(--space-2);">Researched and refreshed by AI</h2>
-<p class="dim">This dashboard is researched, written and refreshed weekly by an autonomous Perplexity Computer agent &mdash; tracking product launches, partnerships and AI feature announcements across every vendor above.</p>
+<p class="dim">This dashboard is researched, written and refreshed every two weeks by an autonomous Perplexity Computer agent &mdash; tracking product launches, partnerships and AI feature announcements across every vendor above.</p>
 </div>'''
 
 BODY = f'''<div class="dashboard">
@@ -136,14 +139,14 @@ BODY = f'''<div class="dashboard">
 </div>
 <div class="dashboard-intro">
 <h1>Register Radar</h1>
-<p class="subtitle">Weekly intelligence on POS systems for Quick Service Restaurants and mid-market retailers — vendor landscape, product updates and AI feature tracking across 15 leading platforms.</p>
+<p class="subtitle">Bi-weekly intelligence on POS systems for Quick Service Restaurants and mid-market retailers — vendor landscape, product updates and AI feature tracking across 15 leading platforms.</p>
 <span class="last-updated" id="lastUpdated">Updated: {updated_str}</span>
 </div>
 
 <nav class="tab-nav">
 <button class="tab-btn active" data-tab="overview">Overview</button>
 <button class="tab-btn" data-tab="directory">Vendor Directory</button>
-<button class="tab-btn" data-tab="updates">Weekly Updates</button>
+<button class="tab-btn" data-tab="updates">Bi-Weekly Updates</button>
 <button class="tab-btn" data-tab="features">AI Feature Tracker</button>
 </nav>
 
@@ -202,8 +205,8 @@ index_html = f'''<!DOCTYPE html>
 <link href="https://www.perplexity.ai/computer" rel="author"/>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Register Radar — Weekly POS Intelligence for QSR &amp; Mid-Market Retail | PartnerAwesome</title>
-<meta name="description" content="Weekly tracker of POS vendor news, partnerships and AI features across 15 leading Quick Service Restaurant and mid-market retail point-of-sale platforms."/>
+<title>Register Radar — Bi-Weekly POS Intelligence for QSR &amp; Mid-Market Retail | PartnerAwesome</title>
+<meta name="description" content="Bi-weekly tracker of POS vendor news, partnerships and AI features across 15 leading Quick Service Restaurant and mid-market retail point-of-sale platforms."/>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>

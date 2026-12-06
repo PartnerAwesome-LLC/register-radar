@@ -1,0 +1,38 @@
+name: Rebuild dashboard
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - data.json
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Regenerate index.html, embed.html and embed.js
+        run: |
+          python3 generate.py
+          python3 gen_embed.py
+
+      - name: Commit generated files
+        run: |
+          if [ -n "$(git status --porcelain index.html embed.html embed.js)" ]; then
+            git config user.name "PartnerAwesome Bot"
+            git config user.email "noreply@perplexity.ai"
+            git add index.html embed.html embed.js
+            git commit -m "Rebuild dashboard from data.json"
+            git push
+          else
+            echo "Generated files already up to date."
+          fi
