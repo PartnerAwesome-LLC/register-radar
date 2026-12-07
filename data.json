@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-12-06T18:04:41Z",
+  "generatedAt": "2026-12-07T10:05:24Z",
   "summary": {
     "vendorCount": 15,
-    "updateCount": 49,
-    "aiFeatureCount": 20,
-    "latestWeek": "2026-12-06",
-    "updatesThisWeek": 6,
+    "updateCount": 56,
+    "aiFeatureCount": 22,
+    "latestWeek": "2026-12-07",
+    "updatesThisWeek": 7,
     "highImpactThisWeek": 0,
-    "lastRunAt": "2026-12-06T18:04:41Z"
+    "lastRunAt": "2026-12-07T10:05:24Z"
   },
   "vendors": [
     {
@@ -824,6 +824,90 @@
       "impact": "medium",
       "sourceUrl": "https://au.investing.com/news/stock-market-news/par-technology-at-ubs-tech-conference-growth-ai-and-enterprise-scale-93CH-4801988",
       "sourceName": "Investing.com"
+    },
+    {
+      "id": 50,
+      "vendorId": 10,
+      "weekOf": "2026-12-07",
+      "publishedDate": "2026-12-04",
+      "title": "Lightspeed Restaurant December 2026 Update Adds Cross-Location Lightspeed AI Queries and Pay at Table 2.0",
+      "summary": "Lightspeed's K-Series December 2026 release lets multi-location operators ask Lightspeed AI conversational questions that rank top sellers, roll up metrics and compare sales across venues without exporting reports, and adds saved AI preferences. It also ships Pay at Table 2.0 with cellular terminals, a modernized floor plan, POS checklists and upcoming-course prep on KDS.",
+      "category": "ai_feature",
+      "impact": "medium",
+      "sourceUrl": "https://k-series-support.lightspeedhq.com/hc/en-us/articles/59534404254107-What-s-new-December-2026-Faster-table-payments-enhanced-floor-visibility-and-more",
+      "sourceName": "Lightspeed Restaurant (K-Series) Support"
+    },
+    {
+      "id": 51,
+      "vendorId": 11,
+      "weekOf": "2026-12-07",
+      "publishedDate": "2026-11-25",
+      "title": "Shopify Extends AI-Written Chargeback Defenses to Every Dispute Reason",
+      "summary": "Shopify Payments now drafts an AI-written defense for card chargebacks and inquiries across all major dispute reasons, combining merchant and automatically included evidence against card-network rules; previously it covered only product-not-received disputes. The defense is included by default.",
+      "category": "ai_feature",
+      "impact": "medium",
+      "sourceUrl": "https://changelog.shopify.com/posts/get-ai-written-responses-for-every-chargeback-reason",
+      "sourceName": "Shopify Changelog"
+    },
+    {
+      "id": 52,
+      "vendorId": 13,
+      "weekOf": "2026-12-07",
+      "publishedDate": "2026-11-24",
+      "title": "Blackstone, Warburg Pincus and Apollo in Talks to Back GTCR's $50B Take-Private of Global Payments",
+      "summary": "Reuters reported that the three firms are discussing equity or preferred-equity investments to help finance GTCR's roughly $50 billion take-private of Global Payments, owner of Heartland and the Genius POS brand. GTCR holds 16.35% of Global Payments; no agreement has been finalized.",
+      "category": "market_move",
+      "impact": "medium",
+      "sourceUrl": "https://live.euronext.com/en/financial-news/exclusive-blackstone-warburg-pincus-apollo-talks-back-gtcrs-50-billion-global",
+      "sourceName": "Reuters via Euronext"
+    },
+    {
+      "id": 53,
+      "vendorId": 2,
+      "weekOf": "2026-12-07",
+      "publishedDate": "2026-12-04",
+      "title": "La Cabra Opens Fourth New York City Location in Partnership with Square",
+      "summary": "Danish coffee roaster La Cabra opened its fourth NYC location, a Chelsea cafe and bakery, running Square for Restaurants on Square Register and Square Handheld with Fresh KDS, all under a single Square account. A fifth NYC location is planned for 2027.",
+      "category": "partnership",
+      "impact": "low",
+      "sourceUrl": "https://squareup.com/us/en/press/la-cabra",
+      "sourceName": "Square Press"
+    },
+    {
+      "id": 54,
+      "vendorId": 10,
+      "weekOf": "2026-12-07",
+      "publishedDate": "2026-12-02",
+      "title": "Lightspeed Golf Powers More Than 50 Million Rounds in 2026 Season",
+      "summary": "Courses on Lightspeed Golf logged more than 50 million rounds in the 2026 season, up 11% year over year, with about 8.6 million booked through its mobile apps. North American courses using its Digital Marketing Solutions saw roughly 18% higher sales and 20% more rounds booked.",
+      "category": "market_move",
+      "impact": "low",
+      "sourceUrl": "https://thegolfwire.com/lightspeed-golf-50-million-rounds/",
+      "sourceName": "The Golf Wire (Lightspeed release)"
+    },
+    {
+      "id": 55,
+      "vendorId": 1,
+      "weekOf": "2026-12-07",
+      "publishedDate": "2026-12-02",
+      "title": "Toast's 2026 Restaurant Reservation Trends: Solo Dining Up 25%",
+      "summary": "Toast Tables data for Q1-Q3 2026 shows reservations up 3% year over year, single-diner bookings up 25%, 40% of reservations made same-day and Saturdays taking 29% of bookings. Toast cited about 189,000 locations as of Sept. 30, 2026.",
+      "category": "other",
+      "impact": "low",
+      "sourceUrl": "https://investors.toasttab.com/news/news-details/2026/Toasts-2026-Restaurant-Reservation-Trends-Solo-Dining-up-25--and-6-p-m--and-Saturdays-Remain-Primetime/default.aspx",
+      "sourceName": "Toast Investor Relations"
+    },
+    {
+      "id": 56,
+      "vendorId": 15,
+      "weekOf": "2026-12-07",
+      "publishedDate": "2026-12-01",
+      "title": "Fiserv Raises Fax/Mail Chargeback Response Fee From $0.50 to $5.00",
+      "summary": "Fiserv's Fall 2026 Card Brand Updates notice raises the fee for dispute responses submitted by fax or mail tenfold, to $5.00 per item, effective December 1, 2026, affecting U.S. Fiserv, Clover and First Data merchants.",
+      "category": "pricing",
+      "impact": "low",
+      "sourceUrl": "https://celtpayments.com/news/fiserv-dispute-fax-mail-fee-5-dollars-december-2026/",
+      "sourceName": "Celt Payments (citing Fiserv notice)"
     }
   ],
   "aiFeatures": [
@@ -1006,6 +1090,24 @@
       "description": "AI agent that builds custom reports from plain-language requests, builds forecasts and surfaces proactive insights on sales, labor, purchasing and costs; available in English and Spanish.",
       "announcedDate": "2026-11-17",
       "sourceUrl": "https://www.spoton.com/blog/spoton-assistant-manager-ai-agent/"
+    },
+    {
+      "id": 21,
+      "vendorId": 10,
+      "featureName": "Lightspeed AI cross-location analysis",
+      "category": "reporting",
+      "description": "Read-only conversational queries in Lightspeed AI that compare sales, rank top sellers and roll up metrics across all venues for users with multi-location permissions, plus saved per-user preferences for currency, layout and detail.",
+      "announcedDate": "2026-12-04",
+      "sourceUrl": "https://k-series-support.lightspeedhq.com/hc/en-us/articles/59534404254107-What-s-new-December-2026-Faster-table-payments-enhanced-floor-visibility-and-more"
+    },
+    {
+      "id": 22,
+      "vendorId": 11,
+      "featureName": "AI-written chargeback defenses for all dispute reasons",
+      "category": "other",
+      "description": "Shopify Payments auto-drafts an AI-written dispute defense, tailored to the card network's reason-code requirements, for every major chargeback reason.",
+      "announcedDate": "2026-11-25",
+      "sourceUrl": "https://changelog.shopify.com/posts/get-ai-written-responses-for-every-chargeback-reason"
     }
   ]
 }
