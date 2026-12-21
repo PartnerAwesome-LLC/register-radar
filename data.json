@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-12-07T10:05:24Z",
+  "generatedAt": "2026-12-21T10:05:09Z",
   "summary": {
     "vendorCount": 15,
-    "updateCount": 56,
-    "aiFeatureCount": 22,
-    "latestWeek": "2026-12-07",
-    "updatesThisWeek": 7,
-    "highImpactThisWeek": 0,
-    "lastRunAt": "2026-12-07T10:05:24Z"
+    "updateCount": 70,
+    "aiFeatureCount": 24,
+    "latestWeek": "2026-12-21",
+    "updatesThisWeek": 14,
+    "highImpactThisWeek": 3,
+    "lastRunAt": "2026-12-21T10:05:09Z"
   },
   "vendors": [
     {
@@ -908,6 +908,174 @@
       "impact": "low",
       "sourceUrl": "https://celtpayments.com/news/fiserv-dispute-fax-mail-fee-5-dollars-december-2026/",
       "sourceName": "Celt Payments (citing Fiserv notice)"
+    },
+    {
+      "id": 57,
+      "vendorId": 2,
+      "weekOf": "2026-12-21",
+      "publishedDate": "2026-12-17",
+      "title": "Block Agrees to $964M Penalty and Deferred Prosecution Agreement Over Cash App AML Failures",
+      "summary": "The U.S. Justice Department charged Block Inc. (formerly Square Inc.) with willful Bank Secrecy Act violations tied to Cash App's anti-money-laundering program; Block admitted the violations, agreed to a $964 million penalty and entered a three-year deferred prosecution agreement.",
+      "category": "market_move",
+      "impact": "high",
+      "sourceUrl": "https://www.justice.gov/opa/pr/block-inc-agrees-964m-penalty-following-anti-money-laundering-compliance-failures-resulted",
+      "sourceName": "U.S. Department of Justice"
+    },
+    {
+      "id": 58,
+      "vendorId": 15,
+      "weekOf": "2026-12-21",
+      "publishedDate": "2026-12-16",
+      "title": "American Express and Fiserv Expand Global Partnership, Including a Clover-Branded Small Business Credit Card",
+      "summary": "Fiserv selected American Express as the network for a new Clover-branded credit card for U.S. small businesses planned for 2027, alongside broader merchant-checkout collaboration globally; Fiserv also picked Amex as its corporate payments provider.",
+      "category": "partnership",
+      "impact": "high",
+      "sourceUrl": "https://investors.fiserv.com/news-releases/news-release-details/american-express-and-fiserv-expand-global-strategic-partnership",
+      "sourceName": "Fiserv Investor Relations"
+    },
+    {
+      "id": 59,
+      "vendorId": 1,
+      "weekOf": "2026-12-21",
+      "publishedDate": "2026-12-16",
+      "title": "Travis Kalanick Accuses Toast of Blocking Otter Integration, Alleging Antitrust Violations",
+      "summary": "Atoms CEO Travis Kalanick said Toast told Otter that new Otter customers can no longer send online orders into Toast POS, and an Otter attorney's letter to Toast's board alleges antitrust violations. Toast said the integration remains available for current customers and it stays open to partners on mutually beneficial terms.",
+      "category": "market_move",
+      "impact": "high",
+      "sourceUrl": "https://www.nrn.com/restaurant-technology/travis-kalanick-calls-out-toast-for-allegedly-blocking-otter",
+      "sourceName": "Nation's Restaurant News"
+    },
+    {
+      "id": 60,
+      "vendorId": 1,
+      "weekOf": "2026-12-21",
+      "publishedDate": "2026-12-10",
+      "title": "Toast Adds Flytrex Drone Delivery to Its Partner Ecosystem",
+      "summary": "Toast restaurants in Flytrex's Dallas-Fort Worth service area can opt in to drone delivery, with Flytrex orders routed directly to the POS; Flytrex says Toast is the first POS to integrate drone delivery, with Houston, Charlotte and Atlanta planned for early 2027.",
+      "category": "partnership",
+      "impact": "low",
+      "sourceUrl": "https://www.nrn.com/restaurant-technology/toast-adds-drone-delivery-with-flytrex",
+      "sourceName": "Nation's Restaurant News"
+    },
+    {
+      "id": 61,
+      "vendorId": 1,
+      "weekOf": "2026-12-21",
+      "publishedDate": "2026-12-17",
+      "title": "Vertex Hospitality Expands Toast Partnership to 33 More Locations as Portfolio Tops 200",
+      "summary": "The operator behind KPOT, Hook & Reel, Kinya Ramen, Ugly Dumpling and Supra Sushi signed with Toast to support 33 additional locations; Vertex runs more than 6,000 pieces of Toast hardware plus Toast Tables and Toast Payment Processing across 200+ U.S. sites.",
+      "category": "partnership",
+      "impact": "medium",
+      "sourceUrl": "https://markets.ft.com/data/announce/detail?dockey=600-202612170800BIZWIRE_USPRX____20261217_BW455692-1",
+      "sourceName": "Business Wire via FT.com"
+    },
+    {
+      "id": 62,
+      "vendorId": 2,
+      "weekOf": "2026-12-21",
+      "publishedDate": "2026-12-18",
+      "title": "DOUBLES Renews and Expands Square Partnership Ahead of First NYC Restaurant",
+      "summary": "Caribbean-inspired DOUBLES is adding Square Online across its locations and Square Kiosk and Square KDS at its Brooklyn Heights restaurant opening in early 2027, plus 7shifts Payroll.",
+      "category": "partnership",
+      "impact": "low",
+      "sourceUrl": "https://investors.block.xyz/investor-news/news-details/2026/From-the-Hamptons-to-Brooklyn-Heights-DOUBLES-to-Open-First-New-York-City-Restaurant-on-Square/default.aspx",
+      "sourceName": "Block Investor Relations"
+    },
+    {
+      "id": 63,
+      "vendorId": 3,
+      "weekOf": "2026-12-21",
+      "publishedDate": "2026-12-10",
+      "title": "TOUS les JOURS Selects NCR Voyix to Support U.S. Expansion",
+      "summary": "Under a multi-year agreement, the Korean bakery cafe brand will deploy Aloha Next POS, Voyix Kitchen and Voyix Pay across its 200+ U.S. bakery cafes on the Voyix Commerce Platform.",
+      "category": "partnership",
+      "impact": "medium",
+      "sourceUrl": "https://ncrvoyix.com/en-nz/newsroom/tous-les-jours-selects-ncr-voyix-to-support-u-s-expansion",
+      "sourceName": "NCR Voyix Newsroom"
+    },
+    {
+      "id": 64,
+      "vendorId": 5,
+      "weekOf": "2026-12-21",
+      "publishedDate": "2026-12-16",
+      "title": "Burgerville Expands with PAR Technology, Adding PAR Ordering and a PAR Punchh-Powered App Refresh",
+      "summary": "The 40-unit Pacific Northwest QSR, already on PAR POS and PAR Pay, adds PAR Ordering and a Punchh-powered app, giving PAR Intelligence first-party data across ordering, POS, payments and loyalty.",
+      "category": "partnership",
+      "impact": "low",
+      "sourceUrl": "https://partech.com/press-releases/burgerville-expands-with-par-technology-adding-par-ordering-and-a-par-punchh-powered-app-refresh/",
+      "sourceName": "PAR Technology Press Release"
+    },
+    {
+      "id": 65,
+      "vendorId": 8,
+      "weekOf": "2026-12-21",
+      "publishedDate": "2026-12-08",
+      "title": "Church's Texas Chicken Signs Five-Year Extension with Qu Across 770 U.S. Restaurants",
+      "summary": "After a competitive evaluation, Church's renewed Qu POS, Qu KDS, Qu Flex and Qu Notify real-time reporting and alerts for five years across 605 franchised and 165 company-owned U.S. restaurants.",
+      "category": "partnership",
+      "impact": "medium",
+      "sourceUrl": "https://www.qsrmagazine.com/news/churchs-texas-chicken-signs-extension-with-qu/",
+      "sourceName": "QSR Magazine"
+    },
+    {
+      "id": 66,
+      "vendorId": 10,
+      "weekOf": "2026-12-21",
+      "publishedDate": "2026-12-17",
+      "title": "Lightspeed Launches Tempo Alerts for Real-Time Restaurant Service Pacing",
+      "summary": "Tempo Alerts compares live service and kitchen activity with location-specific baselines built automatically from three months of history and flags tables on the POS map that need attention, such as orders to take or dishes waiting at the pass. It is included in Lightspeed Restaurant Pro and a paid add-on for Core.",
+      "category": "product_launch",
+      "impact": "medium",
+      "sourceUrl": "https://www.helpareporter.com/news-releases/perfectly-timed-service-lightspeed-launches-the-tempo-alerts-feature",
+      "sourceName": "Lightspeed release via EIN Presswire"
+    },
+    {
+      "id": 67,
+      "vendorId": 10,
+      "weekOf": "2026-12-21",
+      "publishedDate": "2026-12-17",
+      "title": "Lightspeed Appoints Katya Laviolette to Board of Directors",
+      "summary": "Lightspeed named former 1Password Chief People Officer Katya Laviolette to its board, effective January 1, 2027.",
+      "category": "other",
+      "impact": "low",
+      "sourceUrl": "https://www.wdhn.com/business/press-releases/cision/20261217MO22688/lightspeed-commerce-appoints-seasoned-technology-and-business-executive-katya-laviolette-to-board-of-directors",
+      "sourceName": "PR Newswire via WDHN"
+    },
+    {
+      "id": 68,
+      "vendorId": 11,
+      "weekOf": "2026-12-21",
+      "publishedDate": "2026-12-09",
+      "title": "Shopify POS Launches in Sweden with Swish and Fiscal Compliance",
+      "summary": "Shopify POS now supports in-person payments, Swish, hardware sales and Swedish fiscal compliance via the free Comply SE app in Sweden; offline sales are not supported there.",
+      "category": "market_move",
+      "impact": "low",
+      "sourceUrl": "https://changelog.shopify.com/posts/shopify-pos-is-now-supported-in-sweden",
+      "sourceName": "Shopify Changelog"
+    },
+    {
+      "id": 69,
+      "vendorId": 11,
+      "weekOf": "2026-12-21",
+      "publishedDate": "2026-12-09",
+      "title": "Shopify Flow Adds AI 'Evaluate Data' Task",
+      "summary": "Merchants can ask AI to categorize, score or answer yes-or-no questions about free-form workflow data such as order notes and reviews, with confidence thresholds to route uncertain results for manual review.",
+      "category": "ai_feature",
+      "impact": "medium",
+      "sourceUrl": "https://changelog.shopify.com/posts/flow-new-evaluate-data-task",
+      "sourceName": "Shopify Changelog"
+    },
+    {
+      "id": 70,
+      "vendorId": 12,
+      "weekOf": "2026-12-21",
+      "publishedDate": "2026-12-16",
+      "title": "Epicor Commerce 2026.2 Introduces Epicor Prism Knowledge Assistant",
+      "summary": "Epicor's B2B commerce release adds a conversational Prism Knowledge Assistant for Commerce administrators, plus storefront stability and configurable-product quoting improvements; it is an Epicor platform release rather than an Eagle POS update.",
+      "category": "ai_feature",
+      "impact": "low",
+      "sourceUrl": "https://www.epicor.com/en-us/blog/business-and-finance/introducing-epicor-commerce-2026-2/",
+      "sourceName": "Epicor Blog"
     }
   ],
   "aiFeatures": [
@@ -1108,6 +1276,24 @@
       "description": "Shopify Payments auto-drafts an AI-written dispute defense, tailored to the card network's reason-code requirements, for every major chargeback reason.",
       "announcedDate": "2026-11-25",
       "sourceUrl": "https://changelog.shopify.com/posts/get-ai-written-responses-for-every-chargeback-reason"
+    },
+    {
+      "id": 23,
+      "vendorId": 11,
+      "featureName": "Shopify Flow Evaluate data (AI)",
+      "category": "other",
+      "description": "An AI action in Shopify Flow that classifies, scores or answers yes/no questions about workflow text such as order notes or reviews and returns confidence scores for downstream conditions.",
+      "announcedDate": "2026-12-09",
+      "sourceUrl": "https://changelog.shopify.com/posts/flow-new-evaluate-data-task"
+    },
+    {
+      "id": 24,
+      "vendorId": 12,
+      "featureName": "Epicor Prism Knowledge Assistant (Epicor Commerce)",
+      "category": "assistant",
+      "description": "Conversational AI assistant in Epicor Commerce 2026.2 that surfaces documentation, training and troubleshooting guidance for Commerce administrators within their workflow.",
+      "announcedDate": "2026-12-16",
+      "sourceUrl": "https://www.epicor.com/en-us/blog/business-and-finance/introducing-epicor-commerce-2026-2/"
     }
   ]
 }
